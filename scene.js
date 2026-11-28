@@ -33,10 +33,9 @@ function defs(p) {
 // Wall, counter top and counter front, stretched far past the edges so wide or
 // tall screens just see more of the room.
 function room(p) {
-  // (the wall behind the shelves and the machine is felt (the user, 2026-11-28); the felt over the part of it a screen can
-  // show, not all 4.5 km of it: a filter's cost is its area)
+  // (the wall behind the shelves and the machine is felt (the user, 2026-11-28): the grain laid over it, no filter)
   return `<rect x="-2000" y="-2000" width="4520" height="${2000 + TOP}" fill="url(#${p}-paper)"/>
-    <rect x="-700" y="-300" width="1920" height="${300 + TOP}" fill="url(#${p}-paper)" filter="url(#felt-flat)"/>
+    <rect x="-2000" y="-2000" width="4520" height="${2000 + TOP}" fill="url(#grain)"/>
     <rect x="-2000" y="${TOP - 48}" width="4520" height="48" fill="#000" opacity=".12"/>
     <rect x="-2000" y="${TOP}" width="4520" height="2000" fill="url(#${p}-wood)"/>
     <rect x="-2000" y="${TOP - 4}" width="4520" height="16" rx="4" fill="url(#${p}-top)"/>
@@ -301,16 +300,16 @@ export function frontRoom() {
   }).join('');
   // (felt, 2026-11-28: the wall, the sky, the moon, the hills, the houses, the garland and its bulbs are felt pieces (the
   // page's #felt / #felt-flat filters); the window frame and the brass lamps stay smooth; the falling snow too)
-  const house = (x, y, w, h, roof, lean) => `<g transform="translate(${x} ${y}) rotate(${lean})" filter="url(#felt)">
-    <rect x="${-w / 2}" y="${-h}" width="${w}" height="${h}" fill="#225a6b"/>
-    <path d="M${-w / 2 - 6} ${-h} q${w / 2} ${-h * 0.9} ${w / 2 + 6} ${-h * 0.8} q${w / 2 - 4} ${h * 0.3} ${w / 2 + 6} ${h * 0.8}z" fill="#fceed0"/>
+  const house = (x, y, w, h, roof, lean) => `<g transform="translate(${x} ${y}) rotate(${lean})">
+    <rect x="${-w / 2}" y="${-h}" width="${w}" height="${h}" fill="#225a6b"/><rect x="${-w / 2}" y="${-h}" width="${w}" height="${h}" fill="url(#grain)"/>
+    <path d="M${-w / 2 - 6} ${-h} q${w / 2} ${-h * 0.9} ${w / 2 + 6} ${-h * 0.8} q${w / 2 - 4} ${h * 0.3} ${w / 2 + 6} ${h * 0.8}z" fill="#fceed0"/><path d="M${-w / 2 - 6} ${-h} q${w / 2} ${-h * 0.9} ${w / 2 + 6} ${-h * 0.8} q${w / 2 - 4} ${h * 0.3} ${w / 2 + 6} ${h * 0.8}z" fill="url(#grain)"/>
     <rect x="${-w / 4 - 5}" y="${-h * 0.62}" width="10" height="13" rx="3" fill="#ffd371" class="glowwin"/>
     <rect x="${w / 4 - 5}" y="${-h * 0.62}" width="10" height="13" rx="3" fill="#ffd371"/>
     <path d="M${roof} ${-h * 1.5} v${-h * 0.4}" stroke="#225a6b" stroke-width="6"/></g>`;
   const bulbs = Array.from({ length: 21 }, (_, i) => {
     const x = i * 50, y = 22 + Math.sin(((i % 5) / 5) * Math.PI) * 26;
     const col = ['#ff6f78', '#ffd86f', '#67f86b', '#91c4ff'][i % 4];
-    return `<g class="bulb" style="animation-delay:${(i % 4) * 0.4}s"><circle cx="${x}" cy="${y + 10}" r="10" fill="${col}" opacity=".3"/><ellipse cx="${x}" cy="${y + 10}" rx="5.5" ry="7.5" fill="${col}" filter="url(#felt)"/></g><rect x="${x - 3.5}" y="${y}" width="7" height="5" rx="1.5" fill="#5a5a5a" filter="url(#felt)"/>`;
+    return `<g class="bulb" style="animation-delay:${(i % 4) * 0.4}s"><circle cx="${x}" cy="${y + 10}" r="10" fill="${col}" opacity=".3"/><ellipse cx="${x}" cy="${y + 10}" rx="5.5" ry="7.5" fill="${col}"/><ellipse cx="${x}" cy="${y + 10}" rx="5.5" ry="7.5" fill="url(#grain)"/></g><rect x="${x - 3.5}" y="${y}" width="7" height="5" rx="1.5" fill="#5a5a5a"/>`;
   }).join('');
   const lamp = (x) => `<g transform="translate(${x} 150)"><circle r="80" fill="url(#fr-glow)"/>
     <path d="M0 -40 v18" stroke="#421b0e" stroke-width="4"/><path d="M-20 -22 h40 l-8 28 h-24z" fill="#ffc443" stroke="#421b0e" stroke-width="3" stroke-linejoin="round"/>
@@ -322,20 +321,22 @@ export function frontRoom() {
     <linearGradient id="fr-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#062a52"/><stop offset="1" stop-color="#1a78a8"/></linearGradient>
     <radialGradient id="fr-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffda91" stop-opacity=".45"/><stop offset="1" stop-color="#ffda91" stop-opacity="0"/></radialGradient>
     <clipPath id="fr-win"><path d="M318 320 V120 q-4 -96 186 -100 q176 8 178 104 V320z"/></clipPath></defs>
-    <rect width="1000" height="320" fill="url(#fr-paper)" filter="url(#felt-flat)"/>
-    <g clip-path="url(#fr-win)"><rect x="300" y="0" width="400" height="320" fill="url(#fr-sky)" filter="url(#felt-flat)"/>
-      <path d="M610 56 a22 22 0 1 0 22 26 a20 20 0 1 1 -22 -26z" fill="#fff6d8" filter="url(#felt)"/>
+    <rect width="1000" height="320" fill="url(#fr-paper)"/><rect width="1000" height="320" fill="url(#grain)"/>
+    <g clip-path="url(#fr-win)"><rect x="300" y="0" width="400" height="320" fill="url(#fr-sky)"/><rect x="300" y="0" width="400" height="320" fill="url(#grain)"/>
+      <path d="M610 56 a22 22 0 1 0 22 26 a20 20 0 1 1 -22 -26z" fill="#fff6d8"/><path d="M610 56 a22 22 0 1 0 22 26 a20 20 0 1 1 -22 -26z" fill="url(#grain)"/>
       <circle cx="380" cy="80" r="1.6" fill="#fff"/><circle cx="450" cy="56" r="1.2" fill="#fff"/><circle cx="540" cy="96" r="1.4" fill="#fff"/><circle cx="660" cy="130" r="1.2" fill="#fff"/>
-      <path d="M300 250 q80 -60 170 -20 q90 40 230 -30 V320 H300z" fill="#d5ebee" filter="url(#felt)"/>
+      <path d="M300 250 q80 -60 170 -20 q90 40 230 -30 V320 H300z" fill="#d5ebee"/><path d="M300 250 q80 -60 170 -20 q90 40 230 -30 V320 H300z" fill="url(#grain)"/>
       ${house(390, 238, 44, 50, 10, -6)}${house(560, 226, 52, 64, -12, 5)}${house(640, 208, 36, 40, 6, -9)}
-      <path d="M470 240 q-6 -40 4 -70 q10 -20 0 -40" stroke="#084250" stroke-width="6" fill="none" stroke-linecap="round" filter="url(#felt)"/>
-      <path d="M300 290 q120 -50 220 -10 q100 40 180 -10 V320 H300z" fill="#fceed0" filter="url(#felt)"/>
+      <path d="M470 240 q-6 -40 4 -70 q10 -20 0 -40" stroke="#084250" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M300 290 q120 -50 220 -10 q100 40 180 -10 V320 H300z" fill="#fceed0"/><path d="M300 290 q120 -50 220 -10 q100 40 180 -10 V320 H300z" fill="url(#grain)"/>
       ${snow}</g>
     <path d="M318 320 V120 q-4 -96 186 -100 q176 8 178 104 V320" fill="none" stroke="#421b0e" stroke-width="20"/>
     <path d="M318 320 V120 q-4 -96 186 -100 q176 8 178 104 V320" fill="none" stroke="#ffc443" stroke-width="5"/>
     <path d="M500 22 V320 M318 170 H682" stroke="#421b0e" stroke-width="9"/>
     ${lamp(170)}${lamp(830)}
-    <g filter="url(#felt)"><path d="M-10 18 ${Array.from({ length: 11 }, (_, i) => `Q${i * 100 + 25} 64 ${i * 100 + 50} 30 T${i * 100 + 100} 18`).join(' ')}" stroke="#1f8a1c" stroke-width="15" fill="none" stroke-linecap="round"/></g>
+    <path d="M-10 21 ${Array.from({ length: 11 }, (_, i) => `Q${i * 100 + 25} 67 ${i * 100 + 50} 33 T${i * 100 + 100} 21`).join(' ')}" stroke="#000" stroke-opacity=".25" stroke-width="15" fill="none" stroke-linecap="round"/>
+    <path d="M-10 18 ${Array.from({ length: 11 }, (_, i) => `Q${i * 100 + 25} 64 ${i * 100 + 50} 30 T${i * 100 + 100} 18`).join(' ')}" stroke="#1f8a1c" stroke-width="15" fill="none" stroke-linecap="round"/>
+    <path d="M-10 18 ${Array.from({ length: 11 }, (_, i) => `Q${i * 100 + 25} 64 ${i * 100 + 50} 30 T${i * 100 + 100} 18`).join(' ')}" stroke="url(#grain)" stroke-width="15" fill="none" stroke-linecap="round"/>
     <path d="M-10 18 ${Array.from({ length: 11 }, (_, i) => `Q${i * 100 + 25} 64 ${i * 100 + 50} 30 T${i * 100 + 100} 18`).join(' ')}" stroke="#a6e07a" stroke-width="1.4" fill="none" stroke-dasharray="4 4" opacity=".8"/>
     ${bulbs}</svg>`;
 }

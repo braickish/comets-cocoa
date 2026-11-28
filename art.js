@@ -1,5 +1,6 @@
 // All drawing: SVG strings built in code (no image files).
 import { FLAVORS, SAUCES, FILL_OK } from './data.js';
+import { feltGroup } from './felt.js';
 
 const svg = (vb, inner, cls = '') => `<svg viewBox="${vb}" class="${cls}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
 const INK = '#1c2421'; // (near-black ink outlines, 2026-11-28 restyle)
@@ -7,7 +8,7 @@ const INK = '#1c2421'; // (near-black ink outlines, 2026-11-28 restyle)
 // shared #felt filter (index.html): their ink outlines dropped, the felt grain and a soft shadow instead. Hard and shiny
 // things (glass, brass, the pot, coins) stay smooth.
 const FELT_INK = new RegExp(` stroke="${INK}"( stroke-width="[\\d.]+")?`, 'g');
-export const felt = (s) => `<g filter="url(#felt)">${s.replace(FELT_INK, '')}</g>`;
+export const felt = (s) => feltGroup(s.replace(FELT_INK, ''));
 const flavorColor = (id) => (id === 'mixed' ? '#a26e47' : FLAVORS.find((f) => f.id === id)?.color ?? '#823910');
 const sauceColor = (id) => SAUCES.find((s) => s.id === id)?.color ?? '#dc0426';
 
@@ -223,11 +224,10 @@ export const TOYS = [
 export function logo(style = 'banner') {
   const T = (txt, x, y, size, fill, extra = '') => `<text x="${x}" y="${y}" text-anchor="middle" font-family="'Londrina Solid', sans-serif" font-weight="900" font-size="${size}" fill="${fill}" ${extra}>${txt}</text>`;
   if (style === 'banner') return svg('0 0 360 156', `
-    <g filter="url(#felt)"><path d="M18 14 L342 6 L330 78 L348 150 L12 144 L28 76Z" fill="#e8213b"/></g>
+    ${feltGroup('<path d="M18 14 L342 6 L330 78 L348 150 L12 144 L28 76Z" fill="#e8213b"/>', { dy: 3 })}
     <path d="M26 22 L334 15 L322 78 L338 142 L22 136 L36 76Z" fill="none" stroke="#fff3e6" stroke-width="2" stroke-dasharray="7 5" opacity=".9"/>
-    <g filter="url(#felt)" transform="rotate(-3 180 78)">${T("COMET'S", 180, 70, 54, '#fffaf2')}${T('COCOA', 180, 130, 64, '#fffaf2')}</g>`, 'logo-art');
+    <g transform="rotate(-3 180 78)">${feltGroup(T("COMET'S", 180, 70, 54, '#fffaf2') + T('COCOA', 180, 130, 64, '#fffaf2'), { dy: 3 })}</g>`, 'logo-art');
   return svg('0 0 360 156', `
-    <g filter="url(#felt)" transform="rotate(-3 180 78)">${T("COMET'S", 180, 66, 56, '#fffaf2', 'stroke="#e8213b" stroke-width="7" paint-order="stroke" stroke-linejoin="round"')}
-    ${T('COCOA', 182, 134, 72, '#e8213b')}</g>
+    <g transform="rotate(-3 180 78)">${feltGroup(T("COMET'S", 180, 66, 56, '#fffaf2', 'stroke="#e8213b" stroke-width="7" paint-order="stroke" stroke-linejoin="round"') + T('COCOA', 182, 134, 72, '#e8213b'), { dy: 3 })}</g>
     <g transform="rotate(-3 180 78)">${T('COCOA', 182, 134, 72, 'none', 'stroke="#fff3e6" stroke-width="1.4" stroke-dasharray="5 4" opacity=".8"')}</g>`, 'logo-art');
 }

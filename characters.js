@@ -2,6 +2,7 @@
 // pieces with big white felt eyes (the iris low and a little in, two shines, felt lids for the mood), and the elves as
 // little kawaii felt dolls (solid dark eyes with lashes, felt bangs, rosy cheeks, a cuffed cap with a floppy tip and a
 // pom-pom, a round body). The elves' moods stay mild: their worst is a small pout. Worked out in tools/variants/.
+import { expandFelt } from './felt.js';
 // elf(look, mood) / reindeer(look, mood) -> an SVG string (class "char", 120 x 160); mood: happy | waiting | grumpy | yay | yuck.
 let U = 0;
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -43,14 +44,13 @@ const browD = (R, mood, side) => { const { cy, gap, r } = R.eyes, t = X(mood).ti
 // lid: covers the eye circle from the top down to `k` radii (0 open .. 2 shut), sloping toward the nose when cross
 const lidD = (x, cy, r, k, slope) => { const yl = cy - r + (k + slope) * r, yr = cy - r + (k - slope) * r, cl = (y) => Math.sqrt(Math.max(0, r * r - (y - cy) ** 2));
   return `M${x - cl(yl)} ${yl} A${r} ${r} 0 ${k > 1 ? 1 : 0} 1 ${x + cl(yr)} ${yr}Z`; };
-const svg = (inner) => `<svg viewBox="0 0 120 160" class="char" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+const svg = (inner) => `<svg viewBox="0 0 120 160" class="char" xmlns="http://www.w3.org/2000/svg">${expandFelt(inner)}</svg>`; // (felt pieces: felt.js)
 
 // ---------- 5. Felt ornament: felt texture, stitched seams, button eyes, hung on a loop ----------
 function felt(R, mood) {
   const id = 'f' + ++U, x = X(mood);
-  const defs = `<defs><filter id="${id}t" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="${R.sd % 40}"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.2 .75"/><feComposite in2="SourceGraphic" operator="in" result="sp"/><feBlend in="SourceGraphic" in2="sp" mode="multiply"/></filter>
-    <filter id="${id}s"><feDropShadow dx="0" dy="2" stdDeviation="1.4" flood-opacity=".4"/></filter></defs>`;
-  const fp = (d, col) => `<g filter="url(#${id}s)"><path d="${d}" fill="${col}" filter="url(#${id}t)"/></g><path d="${d}" fill="none" stroke="${mix(col, '#fff', 0.55)}" stroke-width="1.2" stroke-dasharray="3 2.4" transform="translate(${0}) scale(1)" opacity=".9" style="transform-box:fill-box;transform-origin:center;transform:scale(.9)"/>`;
+  const defs = ''; // (felt: the page's shared #felt / #felt-flat filters, index.html; was a noise filter per drawing)
+  const fp = (d, col) => `<path d="${d}" fill="${col}" filter="url(#felt)"/>`;
   // (eyes: the user, 2026-11-28: dynamic felt eyes, not buttons; then, after the reference: the iris sits in the inner
   // corner (toward the nose, a little low), not centred; no dark outlines. Felt whites, a coloured felt iris with a stitched
   // ring, a pupil, a white stitch for the shine, felt lids for the mood; clipped to the white so the iris tucks into the corner)
@@ -72,16 +72,16 @@ function felt(R, mood) {
           <ellipse cx="${ix}" cy="${iy + r * 0.05}" rx="${rx * 0.52}" ry="${ry * 0.55}" fill="#120d0c"/>
           <ellipse cx="${ix + rx * 0.32}" cy="${iy - ry * 0.32}" rx="${rx * 0.3}" ry="${ry * 0.26}" fill="#fff"/><circle cx="${ix - rx * 0.38}" cy="${iy + ry * 0.38}" r="${rx * 0.12}" fill="#fff" opacity=".9"/>
           ${x.lid > 0.35 ? fp(lidD(ex, cy, r * 1.1, x.lid, mood === 'grumpy' ? -s * 0.35 : 0), R.skin) : ''}</g>`; continue; }
-      o += `<g clip-path="url(#${cid})"><circle cx="${px}" cy="${py}" r="${ir}" fill="${R.iris}" filter="url(#${id}t)"/><circle cx="${px}" cy="${py}" r="${ir - 1}" fill="none" stroke="${mix(R.iris, '#fff', 0.5)}" stroke-width=".8" stroke-dasharray="2 1.5"/>
+      o += `<g clip-path="url(#${cid})"><circle cx="${px}" cy="${py}" r="${ir}" fill="${R.iris}" filter="url(#felt-flat)"/><circle cx="${px}" cy="${py}" r="${ir - 1}" fill="none" stroke="${mix(R.iris, '#fff', 0.5)}" stroke-width=".8" stroke-dasharray="2 1.5"/>
         <circle cx="${px}" cy="${py}" r="${ir * 0.5}" fill="#151012"/><path d="M${px - ir * 0.42} ${py - ir * 0.22} l${ir * 0.22} ${-ir * 0.22}" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="${px + ir * 0.4}" cy="${py + ir * 0.32}" r="${Math.max(0.8, ir * 0.12)}" fill="#fff" opacity=".9"/>
         ${x.lid > 0.35 ? fp(lidD(ex, cy, r * 1.1, x.lid, mood === 'grumpy' ? -s * 0.35 : 0), R.skin) : ''}</g>`; }
     // (soft brows (cuteness try): thin arcs in the hair colour instead of heavy dark ones)
     if (R.o?.softBrows) return o + [-1, 1].map((s) => { const t = X(mood).tilt * 0.7, x0 = 60 + s * gap, ix = x0 - s * r * 0.45, ox = x0 + s * r * 0.85, y = cy - r - 3;
       return `<path d="M${ix} ${y + t * 0.8} Q${x0} ${y - 3.5} ${ox} ${y - t * 0.3}" stroke="${mix(R.hair || R.fur, '#000000', 0.35)}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`; }).join('');
-    return o + [-1, 1].map((s) => `<path d="${browD(R, mood, s)}" fill="#1c1416" filter="url(#${id}t)"/>`).join(''); };
+    return o + [-1, 1].map((s) => `<path d="${browD(R, mood, s)}" fill="#1c1416" filter="url(#felt-flat)"/>`).join(''); };
   const mouth = `<path d="${mouthD(R, mood)}" fill="none" stroke="#1c1416" stroke-width="2.2" stroke-dasharray="3 1.6" stroke-linecap="round"/>`;
   // (noses you can see (the user, 2026-11-28): a padded felt ball, bigger, with a light stitched edge and a highlight)
-  const nose = (cx, cy, rx, ry, col) => `<g filter="url(#${id}s)"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${col}" filter="url(#${id}t)"/></g>
+  const nose = (cx, cy, rx, ry, col) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${col}" filter="url(#felt)"/>
     <ellipse cx="${cx}" cy="${cy}" rx="${rx - 1.6}" ry="${ry - 1.6}" fill="none" stroke="${mix(col, '#fff', 0.6)}" stroke-width=".9" stroke-dasharray="2.2 1.6"/>
     <path d="M${cx - rx * 0.5} ${cy - ry * 0.25} q${rx * 0.2} ${-ry * 0.35} ${rx * 0.5} ${-ry * 0.4}" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".85"/>`;
   // (cuteness tries, R.o: chubby: no stick neck, a round little body right under the head with the collar under the chin;
@@ -92,7 +92,7 @@ function felt(R, mood) {
     : fp(`M30 70 Q34 64 40 62 L80 62 Q86 64 90 70 L86 72 L82 67 L76 74 L70 66 L62 75 L56 66 L48 73 L42 67 L36 74Z`, R.hair);
   if (R.kind === 'elf') return svg(defs + body + R.ears.map((d) => fp(d, R.skin)).join('') + fp(smooth(R.head), R.skin) + fringe
     + R.cheeks.map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="${R.o?.bigCheeks ? 6.5 : 4.5}" fill="#ff6b80" opacity="${R.o?.bigCheeks ? 0.7 : 0.6}"/>`).join('') + eyes() + nose(60, R.nose.cy - 1, 5, 4.2, mix(R.skin, '#d0503a', 0.4)) + mouth + fp(R.hatD, R.hat) + fp(R.band, mix(R.hat, '#000000', 0.14)) + fp(zig(R.pom, 16, 1.1, R.sd + 2), '#f4f0e0'));
-  return svg(defs + [-1, 1].map((d) => `<g filter="url(#${id}s)"><path d="${R.antlers(d)}" stroke="#e6c98e" stroke-width="6" fill="none" stroke-linecap="round" filter="url(#${id}t)"/></g>`).join('')
+  return svg(defs + [-1, 1].map((d) => `<path d="${R.antlers(d)}" stroke="#e6c98e" stroke-width="6" fill="none" stroke-linecap="round" filter="url(#felt)"/>`).join('')
     + fp(R.body, R.fur) + fp(R.neck, R.fur) + fp(R.scarf, '#e8213b') + fp(R.scarfTail, '#e8213b') + R.earsE.map((e) => fp(smooth(e), R.fur)).join('') + fp(smooth(R.head), R.fur) + fp(smooth(R.muzzle), '#f4e2c4')
     + eyes() + nose(60, 87, 9.5, 7, R.noseC === '#2b1d14' || hex(R.noseC)[0] < 90 ? '#3a2a26' : R.noseC) + mouth);
 }
@@ -105,9 +105,8 @@ const INK = '#2a1c1a', CREAM = '#f4f0e0', BLUSH = '#ff7d8e';
 
 function kit(sd) {
   const id = 'e' + ++U;
-  const defs = `<defs><filter id="${id}t" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="${sd % 40}"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.2 .75"/><feComposite in2="SourceGraphic" operator="in" result="sp"/><feBlend in="SourceGraphic" in2="sp" mode="multiply"/></filter>
-    <filter id="${id}s"><feDropShadow dx="0" dy="2" stdDeviation="1.4" flood-opacity=".4"/></filter></defs>`;
-  const fp = (d, col) => `<g filter="url(#${id}s)"><path d="${d}" fill="${col}" filter="url(#${id}t)"/></g>`;
+  const defs = ''; // (felt: the page's shared #felt / #felt-flat filters, index.html; was a noise filter per drawing)
+  const fp = (d, col) => `<path d="${d}" fill="${col}" filter="url(#felt)"/>`;
   return { id, defs, fp };
 }
 const hatOf = (c) => (hex(c.hat).every((v) => v > 200) ? '#e8213b' : c.hat);

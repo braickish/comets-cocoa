@@ -15,9 +15,11 @@ cheeks, a cuffed cap with a floppy tip and pom-pom, no white hats, round body). 
 pout). Felt elsewhere too (same day): the title (white felt letters on a red felt banner, art.js `logo()`), the phone
 tabs (felt banners, CSS `--felt`), the front room (felt wall, sky, moon, hills, houses, garland, bulbs), the kitchen
 walls, and the toppings (icons, jars, on the mug and bowl). Hard and shiny things stay smooth: glass, the brass cocoa
-machine, the pot, coins, the meter. One shared felt filter in index.html (`#felt` with a soft shadow, `#felt-flat`)
-that inline SVGs use by url; art.js `felt()` wraps a piece in it and drops its ink outlines. The characters still use
-their own per-drawing filters (characters.js). Inspired by film/toy styles only: no characters, places or designs from any film.
+machine, the pot, coins, the meter. Felt is drawn with no filters (2026-11-28: noise filters made it slow on phones): felt.js draws a piece as a
+soft offset shadow, the piece, and the grain pattern laid over it (index.html `#grain`, the tile `felt.png`, made by
+`tools/grain.mjs`); `feltGroup()` for a group, and `expandFelt()` turns shapes marked `filter="url(#felt)"` /
+`url(#felt-flat)` into that (characters.js). Big surfaces just get a `#grain` rect over them. Check the frame rate with
+`MOBILE=1 tools/fps.sh <name>` (60 fps: mean 16.6 ms). Inspired by film/toy styles only: no characters, places or designs from any film.
 `tools/recolor.mjs` was the one-off script that pushed every colour more saturated.
 
 ## Run
