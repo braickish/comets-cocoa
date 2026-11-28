@@ -264,7 +264,7 @@ function serve(seat) {
   c.mood = r === 'bad' ? 'yuck' : 'yay';
   drawCustomer(c);
   c.el.querySelector('.customer').classList.remove('target');
-  const say = r === 'perfect' ? ['Perfect!', 'Just right!', 'Yum, thank you!', 'Back to the toys!'][S.rng.int(0, 3)] : r === 'good' ? `Thanks! (${notes[0]})` : notes.slice(0, 2).join('. ');
+  const say = r === 'perfect' ? ['Perfect!', 'Just right!', 'Yum, thank you!', c.kind === 'pasta' ? 'Back to flying practice!' : 'Back to the toys!'][S.rng.int(0, 3)] : r === 'good' ? `Thanks! (${notes[0]})` : notes.slice(0, 2).join('. ');
   drawTicket(c, say, r === 'bad' ? 'bad' : r === 'perfect' ? 'perfect' : '');
   const pop = document.createElement('div'); pop.className = 'coinpop'; pop.innerHTML = `<span class="coin"></span>+${coins}`; c.el.append(pop);
   Sound[r]();
@@ -280,7 +280,9 @@ function leave(seat, after) {
 function giveUp(seat) {
   const c = S.seats[seat];
   c.mood = 'grumpy'; c.done = true; drawCustomer(c);
-  drawTicket(c, ['Too slow! Back to work...', 'Never mind, the toys need me!', "I'll go hungry, I guess."][S.rng.int(0, 2)], 'bad');
+  drawTicket(c, (c.kind === 'pasta'
+    ? ['Too slow! Back to the sleigh...', 'Never mind, Santa needs me!', "I'll go hungry, I guess."]
+    : ['Too slow! Back to work...', 'Never mind, the toys need me!', "I'll go hungry, I guess."])[S.rng.int(0, 2)], 'bad');
   S.meter -= LEAVE_PENALTY; S.left++;
   Sound.leave();
   leave(seat, 1.8);
