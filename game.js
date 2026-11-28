@@ -5,7 +5,7 @@ import {
 } from './data.js';
 import {
   makeRng, makeOrder, newMug, newBowl, pour, addTopping, cookState,
-  grade, reaction, SCHEDULE_START, serveBoost, LEAVE_PENALTY, coinsFor, drainPerSecond, starsFor,
+  grade, reaction, orderText, SCHEDULE_START, serveBoost, LEAVE_PENALTY, coinsFor, drainPerSecond, starsFor,
 } from './logic.js';
 import { elf, reindeer, ICONS, TOYS, logo } from './art.js';
 import { cocoaScene, pastaScene, frontRoom, badge, mugArt, bowlArt, potArt, dialAngle } from './scene.js';
@@ -16,9 +16,17 @@ const params = new URLSearchParams(location.search);
 
 // ---------- Saved progress ----------
 const SAVE_KEY = 'comets-cocoa';
-let save = { day: 1, coins: 0 };
+let save = { day: 1, coins: 0, hard: false };
 try { Object.assign(save, JSON.parse(localStorage.getItem(SAVE_KEY) || '{}')); } catch {}
 const store = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch {} };
+if (params.has('hard')) save.hard = params.get('hard') !== '0';
+
+// ---------- Hard mode ----------
+// The slip types the order out in words, stays up long enough to read, then
+// shrinks to just the name: you have to remember who wanted what.
+const TYPE_CPS = 32; // letters per second
+const readFor = (text) => 2.5 + text.length * 0.02; // seconds it stays up once typed
+const memoTime = (m) => m.text.length / TYPE_CPS + readFor(m.text);
 
 // ---------- State ----------
 const S = {
@@ -193,6 +201,7 @@ function spawn() {
   const pool = (kind === 'cocoa' ? ELVES : REINDEER).filter((p) => !S.seats.some((c) => c && c.look === p));
   const look = S.rng.pick(pool.length ? pool : kind === 'cocoa' ? ELVES : REINDEER);
   const c = { id: nextId++, kind, look, order: makeOrder(kind, S.day, S.rng), patience: R.patience, wait: 0, mood: 'happy', done: false };
+  if (save.hard) { c.memo = { text: orderText(c.order), t: 0, shown: -1, gone: false }; c.patience += memoTime(c.memo); } // (reading time doesn't count against them)
   S.seats[seat] = c;
   const el = document.createElement('div');
   el.className = 'seat-inner';
@@ -216,6 +225,13 @@ function drawTicket(c, say, cls = '') {
   const t = c.el.querySelector('.ticket');
   t.className = `ticket ${cls}`;
   if (say) { t.innerHTML = `<div class="name">${c.look.name}</div><div class="say">${say}</div>`; return; }
+  if (c.memo) {
+    t.classList.toggle('memo', c.memo.gone);
+    t.innerHTML = `<div class="name">${c.look.name}</div>${c.memo.gone ? '' : '<div class="say typed"><span></span><span class="ghost"></span></div>'}<div class="patience"><div></div></div>`;
+    t.removeAttribute('title');
+    c.memo.shown = -1;
+    return typeMemo(c);
+  }
   const o = c.order;
   let html = `<div class="name">${c.look.name}</div><div class="items">`;
   if (o.kind === 'cocoa') {
@@ -227,6 +243,17 @@ function drawTicket(c, say, cls = '') {
   }
   t.innerHTML = `${html}</div><div class="patience"><div></div></div>`;
   t.title = describe(o);
+}
+// Reveal the next letters of a hard-mode slip (the rest is there but invisible,
+// so the slip is full size from the start and doesn't grow as it types).
+function typeMemo(c) {
+  const m = c.memo;
+  if (m.gone) return;
+  const n = Math.min(m.text.length, Math.floor(m.t * TYPE_CPS));
+  if (n === m.shown) return;
+  m.shown = n;
+  const [typed, ghost] = c.el.querySelectorAll('.typed span');
+  typed.textContent = m.text.slice(0, n); ghost.textContent = m.text.slice(n);
 }
 function describe(o) {
   const tops = (list) => list.filter((t) => o.toppings[t.id]).map((t) => (o.toppings[t.id] === true ? t.name : `${o.toppings[t.id]} ${t.name}`)).join(', ');
@@ -346,6 +373,7 @@ const INTROS = {
 function showIntro(day) {
   S.phase = 'intro'; S.day = day; R = dayRules(day);
   $('intro-title').textContent = `December ${day}`;
+  $('intro-hard').hidden = !save.hard;
   $('intro-text').textContent = INTROS[day] || ['More orders than yesterday. Keep up the pace!', "The toy line's busy today: fast, correct orders keep it rolling.", 'Patience is short today. Watch the bars on each order slip!'][day % 3];
   const items = newItemsOn(day);
   $('intro-new').innerHTML = items.length ? `<div class="ni-head">New today</div>${items.map(([icon, name]) => `<div class="ni"><div>${icon}</div>${name}</div>`).join('')}` : '';
@@ -386,6 +414,9 @@ $('play').addEventListener('click', () => { Sound.unlock(); showIntro(1); });
 $('continue').addEventListener('click', () => { Sound.unlock(); showIntro(save.day); });
 $('mute').addEventListener('click', () => { Sound.unlock(); $('mute').classList.toggle('off', Sound.toggleMute()); });
 $('mute').classList.toggle('off', Sound.muted);
+function drawHardToggle() { $('hard').setAttribute('aria-pressed', save.hard); $('hard').querySelector('b').textContent = save.hard ? 'On' : 'Off'; }
+$('hard').addEventListener('click', () => { Sound.unlock(); save.hard = !save.hard; store(); drawHardToggle(); });
+drawHardToggle();
 
 // ---------- Loop ----------
 function step(dt) {
@@ -413,6 +444,10 @@ function step(dt) {
     if (!c || c.done) return;
     waiting++;
     c.wait += dt;
+    if (c.memo && !c.memo.gone) {
+      c.memo.t += dt;
+      if (c.memo.t >= memoTime(c.memo)) { c.memo.gone = true; drawTicket(c); } else typeMemo(c);
+    }
     const left = 1 - c.wait / c.patience;
     const bar = c.el.querySelector('.patience div');
     if (bar) {

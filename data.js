@@ -17,10 +17,10 @@ export const FLAVORS = [
 export const COCOA_TOPPINGS = [
   { id: 'cream', name: 'Whipped cream', type: 'bool', from: 1 },
   { id: 'mallows', name: 'Marshmallows', one: 'marshmallow', type: 'count', max: 5, from: 1 },
-  { id: 'cane', name: 'Candy cane', type: 'bool', from: 1 },
+  { id: 'cane', name: 'Candy cane', with: 'a candy cane', type: 'bool', from: 1 },
   { id: 'sprinkles', name: 'Sprinkles', type: 'bool', from: 2 },
   { id: 'drizzle', name: 'Choc drizzle', say: 'chocolate drizzle', type: 'bool', from: 4 },
-  { id: 'cookie', name: 'Gingerbread', say: 'gingerbread man', type: 'bool', from: 6 },
+  { id: 'cookie', name: 'Gingerbread', with: 'a gingerbread man', say: 'gingerbread man', type: 'bool', from: 6 },
 ];
 // Pour to the dashed line: at least FILL_OK, and past FILL_SPILL it overflows.
 export const FILL_OK = 0.8;

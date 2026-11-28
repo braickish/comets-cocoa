@@ -136,6 +136,17 @@ export function grade(order, item) {
 // How a customer says it out loud: lowercase, with fuller names where the
 // button label is short ("Choc chips" → "chocolate chips").
 function spoken(t, n) { return n === 1 && t.one ? t.one : (t.say ?? t.name.toLowerCase()); }
+// The order said out loud, for hard mode's order slips:
+// "A big peppermint cocoa with 2 marshmallows and a candy cane, please!"
+export function orderText(o) {
+  const list = o.kind === 'cocoa' ? COCOA_TOPPINGS : PASTA_TOPPINGS;
+  const tops = list.filter((t) => o.toppings[t.id])
+    .map((t) => (t.type === 'count' ? `${o.toppings[t.id]} ${spoken(t, o.toppings[t.id])}` : t.with ?? spoken(t)));
+  const join = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}` : xs[0]);
+  if (o.kind === 'cocoa') return `A ${o.size} ${spoken(FLAVORS.find((x) => x.id === o.flavor))}${tops.length ? ` with ${join(tops)}` : ''}, please!`;
+  const n = spoken(NOODLES.find((x) => x.id === o.noodle));
+  return `${n[0].toUpperCase()}${n.slice(1)} with ${join([spoken(SAUCES.find((x) => x.id === o.sauce)), ...tops])}, please!`;
+}
 function toppingNotes(list, order, item, miss) {
   for (const t of list) {
     const want = order.toppings[t.id], got = item.toppings[t.id];

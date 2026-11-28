@@ -234,3 +234,19 @@ svg { display: block; width: 100%; height: 100%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* Hard mode: the typed order slip, then just the name. */
+.ticket .typed { text-align: left; font-size: 12.5px; }
+.ticket .typed .ghost { visibility: hidden; }
+.ticket .typed span:first-child::after { content: ''; display: inline-block; width: 2px; height: 1em; margin: 0 -2px -2px 0; background: var(--ink); animation: blink .6s steps(2) infinite; }
+.ticket.memo { min-width: 0; animation: memo-in .35s ease-out; }
+.ticket.memo .name { margin-bottom: 0; font-size: 17px; }
+@keyframes memo-in { from { transform: rotate(var(--tilt)) scaleY(1.6); opacity: .5; } }
+.mode { margin-top: 14px; border: 3px solid var(--ink); border-radius: 999px; padding: 6px 16px; background: var(--paper); color: var(--ink);
+  font: 900 17px var(--display); letter-spacing: .03em; text-transform: uppercase; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
+.mode b { display: inline-block; min-width: 2.4em; margin-left: 4px; padding: 1px 8px; border-radius: 999px; background: rgba(59,36,23,.15); }
+.mode[aria-pressed="true"] b { background: var(--cran); color: var(--cream); }
+.mode:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+.card p.mode-note { margin: 8px auto 0; max-width: 300px; font-size: 13px; opacity: .8; }
+.hard-tag { display: inline-block; margin: 2px 0 4px; padding: 3px 12px; border: 2px solid var(--ink); border-radius: 999px; background: var(--cran); color: var(--cream); font: 900 14px var(--display); letter-spacing: .03em; text-transform: uppercase; }
+.hard-tag[hidden] { display: none; }

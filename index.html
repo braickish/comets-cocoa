@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Londrina+Solid:wght@400;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <!-- Felt (2026-11-28): the grain, an image (felt.png, black speckles) tiled as a pattern that felt pieces are overlaid with
@@ -61,11 +61,14 @@
     <h1 class="logo">Comet's <span>Cocoa</span></h1>
     <p>Comet runs the snack counter in Santa's Workshop. Make each elf's hot cocoa and each reindeer's candy pasta just the way they ordered, and fast, or the workshop falls behind on its toys!</p>
     <div class="card-btns"><button id="play" class="big">Start December 1</button><button id="continue" class="big alt" hidden></button></div>
+    <button id="hard" class="mode" aria-pressed="false">Hard mode: <b>Off</b></button>
+    <p class="mode-note">Orders are spelled out, then vanish after a few seconds. Remember who wanted what!</p>
   </div>
 </div>
 <div class="overlay" id="intro" hidden>
   <div class="card">
     <h1 id="intro-title">December 1</h1>
+    <div id="intro-hard" class="hard-tag" hidden>Hard mode: read each order fast, it won't stay!</div>
     <p id="intro-text"></p>
     <div id="intro-new" class="new-items"></div>
     <button id="intro-go" class="big">Open the counter!</button>
@@ -79,6 +82,6 @@
     <div class="card-btns"><button id="end-next" class="big">Next day</button><button id="end-retry" class="big alt">Try again</button></div>
   </div>
 </div>
-<script type="module" src="game.js?v=11"></script>
+<script type="module" src="game.js?v=12"></script>
 </body>
 </html>

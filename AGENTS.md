@@ -90,3 +90,6 @@ All the balance numbers are first guesses, to be tuned after the family plays it
 Spending coins (decorations, faster taps), a third station (cookies?), Mrs. Claus or Santa as a
 special customer, a combo order (cocoa + pasta), a leaderboard (Witch's Brew's Supabase pattern),
 kids' art.
+
+## Hard mode
+Toggle on the title screen (saved as `save.hard`; `?hard=1` / `?hard=0` for testing). Each order slip types the order out in words (`orderText` in logic.js, `TYPE_CPS` in game.js), stays up for `readFor(text)` seconds, then shrinks to just the name. The reading time is added to that customer's patience. Spoken names come from the `say` / `one` / `with` fields in data.js.
