@@ -90,10 +90,10 @@ export function addTopping(item, id) {
   if (item.kind === 'cocoa' && item.spilled) return 'It spilled! Toss it and start again.';
   if (item.kind === 'pasta' && !item.noodle) return 'Noodles first!';
   if (t.type === 'count') {
-    if (item.toppings[id] >= t.max) return `That's the most ${t.name.toLowerCase()} that fit!`;
+    if (item.toppings[id] >= t.max) return `That's the most ${spoken(t)} that fit!`;
     item.toppings[id]++;
   } else {
-    if (item.toppings[id]) return `Already has ${t.name.toLowerCase()}`;
+    if (item.toppings[id]) return `Already has ${spoken(t)}`;
     item.toppings[id] = true;
   }
   return '';
@@ -117,32 +117,34 @@ export function grade(order, item) {
   if (order.kind === 'cocoa') {
     if (item.spilled) miss(0.4, 'It spilled everywhere!');
     if (item.size !== order.size) miss(0.2, `I wanted a ${order.size} mug`);
-    if (item.flavor !== order.flavor) miss(0.25, item.flavor === 'mixed' ? 'Two kinds of cocoa?' : `I asked for ${nameOf(FLAVORS, order.flavor)}`);
+    if (item.flavor !== order.flavor) miss(0.25, item.flavor === 'mixed' ? 'Two kinds of cocoa?' : `I asked for ${spoken(FLAVORS.find((x) => x.id === order.flavor))}`);
     if (item.fill < FILL_OK) miss(item.fill < 0.4 ? 0.35 : 0.15, 'Only half full!');
     toppingNotes(COCOA_TOPPINGS, order, item, miss);
   } else {
     if (!item.noodle) miss(0.6, 'No noodles?!');
     else {
-      if (item.noodle !== order.noodle) miss(0.2, `I wanted ${nameOf(NOODLES, order.noodle).toLowerCase()}`);
+      if (item.noodle !== order.noodle) miss(0.2, `I wanted ${spoken(NOODLES.find((x) => x.id === order.noodle))}`);
       if (item.cook === 'crunchy') miss(0.25, 'Crunchy noodles!');
       if (item.cook === 'mushy') miss(0.25, 'Mushy noodles!');
     }
     if (!item.sauce) miss(0.2, 'Forgot the sauce');
-    else if (item.sauce !== order.sauce) miss(0.2, `I asked for ${nameOf(SAUCES, order.sauce)}`);
+    else if (item.sauce !== order.sauce) miss(0.2, `I asked for ${spoken(SAUCES.find((x) => x.id === order.sauce))}`);
     toppingNotes(PASTA_TOPPINGS, order, item, miss);
   }
   return { score: Math.max(0, Math.min(1, s)), notes };
 }
-function nameOf(list, id) { return list.find((x) => x.id === id)?.name ?? id; }
+// How a customer says it out loud: lowercase, with fuller names where the
+// button label is short ("Choc chips" → "chocolate chips").
+function spoken(t, n) { return n === 1 && t.one ? t.one : (t.say ?? t.name.toLowerCase()); }
 function toppingNotes(list, order, item, miss) {
   for (const t of list) {
     const want = order.toppings[t.id], got = item.toppings[t.id];
-    const nm = t.name.toLowerCase();
+    const nm = spoken(t);
     if (t.type === 'count') {
       if (want === got) continue;
       if (!got) miss(0.15, `Where are my ${nm}?`);
       else if (!want) miss(0.12, `I didn't want ${nm}`);
-      else miss(Math.min(0.2, 0.07 * Math.abs(want - got)), `I wanted ${want} ${nm}, not ${got}`);
+      else miss(Math.min(0.2, 0.07 * Math.abs(want - got)), `I wanted ${want} ${spoken(t, want)}, not ${got}`);
     } else if (want && !got) miss(0.15, `Forgot the ${nm}`);
     else if (!want && got) miss(0.12, `I didn't want ${nm}`);
   }

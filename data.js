@@ -8,19 +8,19 @@ export const MUG_SIZES = [
   { id: 'big', name: 'Big mug' },
 ];
 export const FLAVORS = [
-  { id: 'classic', name: 'Classic', color: '#823910', from: 1 },
-  { id: 'peppermint', name: 'Peppermint', color: '#c44353', from: 3 },
-  { id: 'white', name: 'White', color: '#fce7bb', from: 5 },
+  { id: 'classic', name: 'Classic', say: 'classic cocoa', color: '#823910', from: 1 },
+  { id: 'peppermint', name: 'Peppermint', say: 'peppermint cocoa', color: '#c44353', from: 3 },
+  { id: 'white', name: 'White', say: 'white cocoa', color: '#fce7bb', from: 5 },
 ];
 // type 'bool' = on or off; 'count' = how many (each tap adds one).
 // from = the first day it can be ordered.
 export const COCOA_TOPPINGS = [
   { id: 'cream', name: 'Whipped cream', type: 'bool', from: 1 },
-  { id: 'mallows', name: 'Marshmallows', type: 'count', max: 5, from: 1 },
+  { id: 'mallows', name: 'Marshmallows', one: 'marshmallow', type: 'count', max: 5, from: 1 },
   { id: 'cane', name: 'Candy cane', type: 'bool', from: 1 },
   { id: 'sprinkles', name: 'Sprinkles', type: 'bool', from: 2 },
-  { id: 'drizzle', name: 'Choc drizzle', type: 'bool', from: 4 },
-  { id: 'cookie', name: 'Gingerbread', type: 'bool', from: 6 },
+  { id: 'drizzle', name: 'Choc drizzle', say: 'chocolate drizzle', type: 'bool', from: 4 },
+  { id: 'cookie', name: 'Gingerbread', say: 'gingerbread man', type: 'bool', from: 6 },
 ];
 // Pour to the dashed line: at least FILL_OK, and past FILL_SPILL it overflows.
 export const FILL_OK = 0.8;
@@ -34,14 +34,14 @@ export const NOODLES = [
   { id: 'shells', name: 'Shells', from: 5 },
 ];
 export const SAUCES = [
-  { id: 'cranberry', name: 'Cranberry', color: '#dc0426', from: 2 },
-  { id: 'alfredo', name: 'Snowy Alfredo', color: '#fbf1d7', from: 2 },
-  { id: 'pesto', name: 'Mint Pesto', color: '#6dcb58', from: 4 },
+  { id: 'cranberry', name: 'Cranberry', say: 'cranberry sauce', color: '#dc0426', from: 2 },
+  { id: 'alfredo', name: 'Snowy Alfredo', say: 'snowy alfredo', color: '#fbf1d7', from: 2 },
+  { id: 'pesto', name: 'Mint Pesto', say: 'mint pesto', color: '#6dcb58', from: 4 },
 ];
 export const PASTA_TOPPINGS = [
-  { id: 'gumdrops', name: 'Gumdrops', type: 'count', max: 5, from: 2 },
-  { id: 'peppermints', name: 'Peppermints', type: 'count', max: 4, from: 2 },
-  { id: 'chips', name: 'Choc chips', type: 'bool', from: 3 },
+  { id: 'gumdrops', name: 'Gumdrops', one: 'gumdrop', type: 'count', max: 5, from: 2 },
+  { id: 'peppermints', name: 'Peppermints', one: 'peppermint', type: 'count', max: 4, from: 2 },
+  { id: 'chips', name: 'Choc chips', say: 'chocolate chips', type: 'bool', from: 3 },
   { id: 'carrot', name: 'Carrot curls', type: 'bool', from: 3 },
   { id: 'crumbles', name: 'Cane crumbles', type: 'bool', from: 5 },
 ];

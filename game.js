@@ -264,12 +264,15 @@ function serve(seat) {
   c.mood = r === 'bad' ? 'yuck' : 'yay';
   drawCustomer(c);
   c.el.querySelector('.customer').classList.remove('target');
-  const say = r === 'perfect' ? ['Perfect!', 'Just right!', 'Yum, thank you!', c.kind === 'pasta' ? 'Back to flying practice!' : 'Back to the toys!'][S.rng.int(0, 3)] : r === 'good' ? `Thanks! (${notes[0]})` : notes.slice(0, 2).join('. ');
+  const say = r === 'perfect' ? ['Perfect!', 'Just right!', 'Yum, thank you!', c.kind === 'pasta' ? 'Back to flying practice!' : 'Back to the toys!'][S.rng.int(0, 3)] : r === 'good' ? `Thanks! But ${lowerFirst(notes[0])}` : notes.slice(0, 2).map(endPunct).join(' ');
   drawTicket(c, say, r === 'bad' ? 'bad' : r === 'perfect' ? 'perfect' : '');
   const pop = document.createElement('div'); pop.className = 'coinpop'; pop.innerHTML = `<span class="coin"></span>+${coins}`; c.el.append(pop);
   Sound[r]();
   leave(seat, r === 'perfect' ? 1.3 : 2.2);
 }
+// Ticket wording: "Thanks! But forgot the sprinkles.", "Only half full! Forgot the sauce."
+const endPunct = (n) => /[.!?]$/.test(n) ? n : n + '.';
+const lowerFirst = (n) => endPunct(/^I\b/.test(n) ? n : n[0].toLowerCase() + n.slice(1));
 function leave(seat, after) {
   const c = S.seats[seat];
   c.done = true;
