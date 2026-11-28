@@ -181,8 +181,10 @@ const mix = (strict, lenient, day) => strict + (lenient - strict) * lenience(day
 export function serveBoost(score, patienceLeft, day) {
   // patienceLeft is 0..1 of their patience still unused.
   if (score >= 0.95) return 14 + 8 * patienceLeft;
-  if (score >= 0.65) return mix(6 + 4 * patienceLeft, score * 14 + 6 * patienceLeft, day);
-  return mix(-4, score * 14 - 4, day);
+  // (not perfect costs more (the user, 2026-11-28, chose the milder of two): a near miss is +4-6 early, about +7-12 by
+  // Christmas Eve; a bad one -6 early, -4 by Christmas Eve, so it is worth remaking)
+  if (score >= 0.65) return mix(4 + 2 * patienceLeft, score * 10 + 4 * patienceLeft, day);
+  return mix(-6, -4, day);
 }
 export const leavePenalty = (day) => mix(15, 12, day);
 export function coinsFor(score, patienceLeft) {

@@ -89,7 +89,7 @@ test('the schedule: strict early, easing off by Christmas Eve', () => {
   assert.ok(serveBoost(1, 0.5, 1) > 2 * serveBoost(0.85, 0.5, 1)); // perfect is worth double a near miss on Dec 1
   assert.ok(serveBoost(0.5, 0.5, 1) < 0); // a bad order costs you early on
   assert.ok(serveBoost(0.85, 0.5, 24) > serveBoost(0.85, 0.5, 1));
-  assert.ok(serveBoost(0.5, 0.5, 24) > 0);
+  assert.ok(serveBoost(0.5, 0.5, 24) < 0); // a bad order always costs you
 });
 
 test('flavors unlock over the month', () => {
