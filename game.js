@@ -224,13 +224,14 @@ function it(icon, n, counted = false) { return `<div class="it">${icon}${counted
 function drawTicket(c, say, cls = '') {
   const t = c.el.querySelector('.ticket');
   t.className = `ticket ${cls}`;
-  if (say) { t.innerHTML = `<div class="name">${c.look.name}</div><div class="say">${say}</div>`; return; }
+  if (say) { t.innerHTML = `<div class="name">${c.look.name}</div><div class="say">${say}</div>`; return fitTicket(t); }
   if (c.memo) {
     t.classList.toggle('memo', c.memo.gone);
     t.innerHTML = `<div class="name">${c.look.name}</div>${c.memo.gone ? '' : '<div class="say typed"><span></span><span class="ghost"></span></div>'}<div class="patience"><div></div></div>`;
     t.removeAttribute('title');
     c.memo.shown = -1;
-    return typeMemo(c);
+    typeMemo(c);
+    return fitTicket(t);
   }
   const o = c.order;
   let html = `<div class="name">${c.look.name}</div><div class="items">`;
@@ -243,9 +244,24 @@ function drawTicket(c, say, cls = '') {
   }
   t.innerHTML = `${html}</div><div class="patience"><div></div></div>`;
   t.title = describe(o);
+  fitTicket(t);
 }
 // Reveal the next letters of a hard-mode slip (the rest is there but invisible,
 // so the slip is full size from the start and doesn't grow as it types).
+// Keep a slip on screen: a tall one (a long typed order on a short screen) may
+// rise over the belt and top bar, then slides down over the customer, then its
+// words shrink.
+function fitTicket(t) {
+  const txt = t.querySelector('.say');
+  t.style.marginBottom = ''; if (txt) txt.style.fontSize = '';
+  const above = $('counter').getBoundingClientRect().top; // (the belt and top bar it may cover)
+  const room = () => t.offsetTop + above - 4; // (offsetTop: layout only, ignores the tilt and slide-in)
+  if (room() >= 0) return;
+  const cust = t.parentElement.querySelector('.customer');
+  t.style.marginBottom = `${6 - Math.min(-room(), cust.offsetHeight * 0.7)}px`;
+  for (let fs = parseFloat(getComputedStyle(txt ?? t).fontSize); txt && room() < 0 && fs > 9; fs -= 0.5) txt.style.fontSize = `${fs - 0.5}px`;
+}
+addEventListener('resize', () => S.seats.forEach((c) => c && fitTicket(c.el.querySelector('.ticket'))));
 function typeMemo(c) {
   const m = c.memo;
   if (m.gone) return;

@@ -50,7 +50,7 @@ Static site, ES modules, no build step, no dependencies.
   Worked out in `tools/variants/` (sheets of directions and tweaks; `compare.html`, `felt.html`, `together.html`).
 - `art.js`: all other drawing as SVG strings (re-exports `elf`/`reindeer`): the glass mug (so you can see the fill line), the bowl, the pot, ticket icons,
   toys for the belt. `mug`/`bowl`/`pot` take `{ bare: true }` to return shapes for a scene.
-- `scene.js`: the two stations as illustrated SVG scenes (520 x 440, counter top at y 330): the cocoa
+- `scene.js`: the two stations as illustrated SVG scenes (520 x 356, counter top at y 330, nothing below the counter's edge): the cocoa
   station (mug shelf, brass cocoa machine with a lever per flavor, topping containers on the counter
   and a shelf) and the pasta station (noodle canisters, stove + pot + cook dial, sauce bottles, candy
   jars, bowl). Tappable things are `<g class="hit" data-act="kind:id">`; game.js listens on the SVG.

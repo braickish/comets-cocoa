@@ -1,13 +1,15 @@
 // The two kitchen stations drawn as scenes: a back counter with a mug shelf, the
 // cocoa machine and topping jars; a stove with the pasta pot, noodle canisters,
-// sauce bottles and candy jars. Each scene is one SVG (520 x 440, counter top at
+// sauce bottles and candy jars. Each scene is one SVG (520 x 356, counter top at
 // y = 330). Anything you can tap is a <g class="hit" data-act="...">; game.js
 // listens on the whole SVG and fills the slots (#mug-slot, #pot-slot, ...).
 import { grainOn } from './felt.js';
 import { MUG_SIZES, FLAVORS, COCOA_TOPPINGS, NOODLES, SAUCES, PASTA_TOPPINGS, COOK_PERFECT } from './data.js';
 import { mug, bowl, pot, ICONS, peppermint } from './art.js';
 
-export const W = 520, H = 440, TOP = 330;
+// (2026-11-28, the user: no cupboard strip under the counter, for more room: the scene ends just below the counter's edge;
+// the trash cans sit on the counter and the cook dial hangs on the wall by the stove)
+export const W = 520, H = 356, TOP = 330;
 const INK = '#1c2421';
 export const COOK_SPAN = COOK_PERFECT[1] + 4; // the cook dial's full sweep, in seconds
 
@@ -42,7 +44,7 @@ function room(p) {
     <rect x="-2000" y="${TOP - 4}" width="4520" height="16" rx="4" fill="url(#${p}-top)"/>
     <rect x="-2000" y="${TOP + 12}" width="4520" height="5" fill="#ffc443"/>
     <rect x="-2000" y="${TOP + 17}" width="4520" height="5" fill="#000" opacity=".2"/>
-    ${[-1, 0, 1, 2].map((i) => `<rect x="${i * 180 + 14}" y="${TOP + 32}" width="152" height="140" rx="16" fill="none" stroke="#351407" stroke-width="3" opacity=".45"/>`).join('')}`;
+`;
 }
 
 // A wooden shelf with curly brackets. Labels go on its front edge.
@@ -194,7 +196,7 @@ export function cocoaScene(day) {
   out += item('mug:small', 45, 150, `<g transform="translate(${-100 * 0.42} ${-186 * 0.42}) scale(.42)">${mug(blank('small'), { showLine: false, bare: true })}</g>`, { w: 50, h: 52 });
   out += item('mug:big', 104, 150, `<g transform="translate(${-100 * 0.42} ${-186 * 0.42}) scale(.42)">${mug(blank('big'), { showLine: false, bare: true })}</g>`, { w: 56, h: 66 });
   out += sign(72, 236, 'Cocoa', -4);
-  out += lantern(70, TOP);
+  out += lantern(112, TOP);
 
   // The cocoa machine: a tall brass body with a little dome on top (its gauge and steam pipe), and three big levers
   // (2026-11-28, the user: bigger levers, easier to pull; no glass globe of cocoa on top).
@@ -239,7 +241,7 @@ export function cocoaScene(day) {
     out += item(`top:${t.id}`, x, y, LOOK[t.id](), { locked: lockedOn(t, day), badge: t.id, h: 70 });
     if (i < 3) out += counterLabel(x, t.name.split(' ')[0]);
   });
-  out += trash(52, H - 14);
+  out += trash(48, TOP + 2);
   return out;
 }
 
@@ -267,14 +269,15 @@ export function pastaScene(day) {
   out += `<g class="hit pot" data-act="pot"><rect x="20" y="150" width="180" height="${TOP - 150}" fill="transparent"/>
     <g id="pot-slot" transform="translate(12 ${TOP - 16 - 168 * 0.95}) scale(.95)"></g></g>`;
   out += `<g id="pot-ready" visibility="hidden" transform="translate(107 136)"><g class="bob"><rect x="-50" y="-16" width="100" height="28" rx="14" fill="#29ad1d" stroke="#fceed0" stroke-width="2.4"/><text y="4" class="ready-text">Tap to drain!</text></g></g>`;
-  // Cook dial: crunchy, perfect (green), mushy.
+  // Cook dial: crunchy, perfect (green), mushy. Drawn around (107, 385), then hung on the wall between the stove and the bowl.
+  const DIAL = { x: 230, y: 286, s: 0.66 };
   const ang = (t) => -180 + (Math.min(COOK_SPAN, t) / COOK_SPAN) * 180;
   const arc = (a0, a1, col) => {
     const r = 30, p = (a) => [107 + r * Math.cos((a * Math.PI) / 180), 400 + r * Math.sin((a * Math.PI) / 180)];
     const [x0, y0] = p(a0), [x1, y1] = p(a1);
     return `<path d="M${x0} ${y0} A${r} ${r} 0 0 1 ${x1} ${y1}" stroke="${col}" stroke-width="12" fill="none"/>`;
   };
-  out += `<g class="dial"><rect x="61" y="354" width="92" height="62" rx="12" fill="#421b0e" stroke="#ffc443" stroke-width="2.4"/>
+  out += `<g class="dial" transform="translate(${DIAL.x - 107 * DIAL.s} ${DIAL.y - 385 * DIAL.s}) scale(${DIAL.s})"><rect x="61" y="354" width="92" height="62" rx="12" fill="#421b0e" stroke="#ffc443" stroke-width="2.4"/>
     <path d="M71 400 a36 36 0 0 1 72 0" fill="#fceed0"/>
     ${arc(-180, ang(COOK_PERFECT[0]), '#ffe692')}${arc(ang(COOK_PERFECT[0]), ang(COOK_PERFECT[1]), '#58da44')}${arc(ang(COOK_PERFECT[1]), 0, '#b89865')}
     <g id="dial-needle" style="transform-origin:107px 400px; transform: rotate(0deg)"><path d="M107 400 h-30" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/></g>
@@ -283,7 +286,7 @@ export function pastaScene(day) {
   // The bowl, on the counter.
   out += `<g class="hit bowl" data-act="bowl"><rect x="${BOWL_AT.x - 70}" y="250" width="140" height="${TOP - 250}" fill="transparent"/>
     <g id="bowl-slot" transform="translate(${BOWL_AT.x - 100 * BOWL_AT.s} ${TOP + 2 - 152 * BOWL_AT.s}) scale(${BOWL_AT.s})"></g></g>`;
-  out += trash(470, H - 14);
+  out += trash(478, TOP + 2);
   return out;
 }
 export const potArt = (S) => (S ? pot(S.noodle, S.cook, { bare: true }) : pot(null, null, { bare: true }));
