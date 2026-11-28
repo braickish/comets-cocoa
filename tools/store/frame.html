@@ -1,0 +1,87 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>loading</title>
+<!-- One App Store screenshot: a felt caption banner over the real game, running in a phone-sized frame and driven into
+     a scene by script. ?n=1..6 picks the scene. Rendered at 440 x 956 x3 = 1320 x 2868 (iPhone 6.9") by capture.mjs. -->
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Londrina+Solid:wght@900&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 440px; height: 956px; overflow: hidden; }
+  body { background: url(../../felt.png) 0 0 / 36px, repeating-linear-gradient(90deg, #0b8790 0 22px, #0e939b 22px 44px); background-blend-mode: soft-light, normal; position: relative; }
+  .cap { position: absolute; left: 22px; right: 22px; top: 34px; padding: 18px 16px 16px; text-align: center; color: #fffaf2;
+    font: 900 40px/1 'Londrina Solid', sans-serif; text-transform: uppercase; letter-spacing: .02em; text-shadow: 0 3px 0 rgba(0,0,0,.25);
+    background: url(../../felt.png) 0 0 / 36px, #e8213b; background-blend-mode: soft-light, normal;
+    clip-path: polygon(0 0, 100% 0, 97% 50%, 100% 100%, 0 100%, 3% 50%); filter: drop-shadow(0 5px 0 rgba(0,0,0,.3)); }
+  .cap::after { content: ''; position: absolute; inset: 7px 16px; border: 2px dashed rgba(255,243,230,.8); clip-path: polygon(0 0, 100% 0, 98% 50%, 100% 100%, 0 100%, 2% 50%); }
+  .cap small { display: block; margin-top: 6px; font: 600 17px 'Fredoka', sans-serif; text-transform: none; letter-spacing: 0; opacity: .95; }
+  .phone { position: absolute; left: 50%; top: 196px; width: 440px; height: 956px; margin-left: -220px; transform: scale(.76); transform-origin: 50% 0;
+    border-radius: 58px; border: 14px solid #1c1416; overflow: hidden; box-shadow: 14px 14px 0 rgba(0,0,0,.28); background: #07394a; }
+  iframe { width: 440px; height: 956px; border: 0; display: block; }
+</style>
+<div class="cap" id="cap"></div>
+<div class="phone"><iframe id="game"></iframe></div>
+<script type="module">
+const n = Number(new URLSearchParams(location.search).get('n')) || 1;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const frame = document.getElementById('game');
+const load = (q) => new Promise((r) => { frame.onload = () => r(frame.contentWindow); frame.src = `../../index.html?${q}`; });
+
+// helpers, run against the game in the frame
+const kit = (w) => {
+  const d = w.document, S = w.__S;
+  const spawnN = async (k) => { for (let i = 0; i < k; i++) { S.spawnT = 0; await sleep(120); } };
+  const tab = (t) => d.querySelector(`.tabs [data-tab="${t}"]`)?.click();
+  const lever = (flavor) => d.querySelector(`#cocoa-scene [data-act="tap:${flavor}"]`);
+  const hold = (flavor) => lever(flavor).dispatchEvent(new w.PointerEvent('pointerdown', { bubbles: true, pointerId: 1 }));
+  const release = () => d.getElementById('cocoa-scene').dispatchEvent(new w.PointerEvent('pointerup', { bubbles: true, pointerId: 1 }));
+  const pour = async (flavor, ms = 1500) => { hold(flavor); await sleep(ms); release(); };
+  const tops = (where, o) => { for (const [id, v] of Object.entries(o.toppings)) for (let i = 0; i < (v === true ? 1 : v || 0); i++) w.__act(where, `top:${id}`); };
+  // make a customer's order exactly
+  const make = async (seat) => {
+    const o = S.seats[seat].order;
+    if (o.kind === 'cocoa') { tab('cocoa'); w.__act('cocoa', `mug:${o.size}`); await pour(o.flavor); tops('cocoa', o); }
+    else { tab('pasta'); w.__act('pasta', `noodle:${o.noodle}`); await sleep(50); S.pot.t = 7; await sleep(80); w.__act('pasta', 'pot'); w.__act('pasta', `sauce:${o.sauce}`); tops('pasta', o); }
+  };
+  const kinds = () => S.seats.map((c) => c?.kind[0] || '-').join('');
+  return { S, d, spawnN, tab, hold, release, pour, tops, make, kinds };
+};
+// try seeds until the counter looks right
+let nextSeed = 11 + n * 37; // (carries on across retries, so a retry tries new orders)
+async function counter(q, want, k = 3) {
+  for (let seed = nextSeed++; seed < 400; seed = nextSeed++) {
+    const w = await load(`${q}&seed=${seed}`); await sleep(500);
+    const K = kit(w); await K.spawnN(k);
+    if (want(K.kinds())) return K;
+  }
+  throw new Error('no seed');
+}
+
+const SCENES = {
+  1: ['Run the North Pole snack counter', 'Serve every elf and reindeer in time', async () => {
+    const K = await counter('day=10&go', (s) => s.length === 3 && !s.includes('-') && s.includes('p') && s.includes('c'));
+    const seat = K.S.seats.findIndex((c) => c.kind === 'cocoa' && c.order.flavor !== 'white'), o = K.S.seats[seat]?.order;
+    if (!o) throw new Error('retry');
+    K.tab('cocoa'); frame.contentWindow.__act('cocoa', `mug:${o.size}`); await K.pour(o.flavor, 900); K.hold(o.flavor); await sleep(250); }],
+  2: ['Hot cocoa for the elves', 'Pour to the line, then pile on the toppings', async () => {
+    const K = await counter('day=12&go', (s) => (s.match(/c/g) || []).length >= 2);
+    const seat = K.S.seats.findIndex((c) => c.kind === 'cocoa' && c.order.flavor !== 'white' && Object.values(c.order.toppings).filter(Boolean).length >= 3);
+    if (seat < 0) throw new Error('retry');
+    await K.make(seat); await sleep(200); }],
+  3: ['Candy pasta for the reindeer', 'Drain the noodles while the dial is green', async () => {
+    const K = await counter('day=12&go', (s) => (s.match(/p/g) || []).length >= 2);
+    const o = K.S.seats.find((c) => c?.kind === 'pasta').order;
+    K.tab('pasta'); frame.contentWindow.__act('pasta', `noodle:${o.noodle}`); await sleep(60); K.S.pot.t = 7; await sleep(400); }],
+  4: ['Get every order just right', 'Perfect orders keep Christmas on schedule', async () => {
+    const K = await counter('day=9&go', (s) => !s.includes('-'));
+    const seat = K.S.seats.findIndex((c) => c.kind === 'cocoa') >= 0 ? K.S.seats.findIndex((c) => c.kind === 'cocoa') : 0;
+    await K.make(seat); await sleep(150); frame.contentWindow.__serve(seat); await sleep(380); }],
+  5: ['Hard mode: remember the order!', 'Read it fast. Then it’s gone', async () => {
+    const K = await counter('day=8&go&hard=1', (s) => !s.includes('-'));
+    K.tab('cocoa'); await sleep(1700); }],
+  6: ['Can you save Christmas Eve?', '24 days, then a thank-you from Santa', async () => {
+    const w = await load('santa&hard=0'); await sleep(900);
+    w.document.getElementById('santa-stats').lastChild.textContent = ' Christmas Eve: 16 orders, 13 perfect, 186 coins'; }],
+};
+const [title, sub, run] = SCENES[n];
+document.getElementById('cap').innerHTML = `${title}<small>${sub}</small>`;
+await document.fonts.ready;
+for (let tries = 0; ; tries++) { try { await run(); break; } catch (e) { if (tries > 5) throw e; } }
+document.title = 'ready';
+</script>

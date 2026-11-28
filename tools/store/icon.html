@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><title>App icon</title>
+<!-- The App Store icon, 1024 x 1024 (no transparency, square: Apple rounds the corners). Rendered by tools/store/capture.mjs. -->
+<link href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@900&display=swap" rel="stylesheet">
+<style>html,body{margin:0;width:1024px;height:1024px;overflow:hidden;background:#e8213b}svg{display:block}</style>
+<svg width="0" height="0" style="position:absolute"><defs><pattern id="grain" width="36" height="36" patternUnits="userSpaceOnUse"><image href="../../felt.png" width="36" height="36"/></pattern></defs></svg>
+<svg id="icon" viewBox="0 0 1024 1024" width="1024" height="1024" xmlns="http://www.w3.org/2000/svg"></svg>
+<script type="module">
+import { reindeer, mug, logo } from '../../art.js';
+const inner = (s) => s.replace(/^<svg([^>]*)>/, '').replace(/<\/svg>$/, '');
+const vb = (s) => /viewBox="([^"]+)"/.exec(s)[1];
+const place = (s, x, y, w, h) => `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${vb(s)}" overflow="visible">${inner(s)}</svg>`;
+const deer = reindeer({ name: 'Comet', fur: '#c87f39', nose: '#301c0f' }, 'happy');
+const cup = mug({ kind: 'cocoa', size: 'big', flavor: 'classic', fill: 0.95, spilled: false, toppings: { cream: true, mallows: 2, cane: true, sprinkles: true, drizzle: false, cookie: false } }, { showLine: false });
+const p = new URLSearchParams(location.search);
+// ?style=banner: the felt title banner from the home screen as the icon, on ?bg=teal|night|cream
+await document.fonts.load("900 64px 'Londrina Solid'");
+if (p.get('style') === 'banner') {
+  const bg = { teal: ['#0b8790', '#3fc4c4'], night: ['#07394a', '#1b7a8f'], cream: ['#f6ecd0', '#fffaf0'] }[p.get('bg') || 'teal'];
+  const snow = p.get('bg') === 'night' ? Array.from({ length: 40 }, (_, i) => `<circle cx="${(i * 263) % 1024}" cy="${(i * 151) % 1024}" r="${5 + (i % 3) * 3}" fill="#fff" opacity=".75"/>`).join('') : '';
+  const stitch = p.get('bg') === 'cream' ? '#e8213b' : '#fff3e6';
+  document.getElementById('icon').innerHTML = `
+    <radialGradient id="glow" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="${bg[1]}"/><stop offset="1" stop-color="${bg[0]}"/></radialGradient>
+    <rect width="1024" height="1024" fill="url(#glow)"/><rect width="1024" height="1024" fill="url(#grain)" opacity="${p.get('bg') === 'cream' ? 0.25 : 1}"/>${snow}
+    <rect x="74" y="74" width="876" height="876" rx="200" fill="none" stroke="${stitch}" stroke-width="9" stroke-dasharray="30 20" opacity=".8"/>
+    ${place(logo('banner'), 32, p.get('deer') ? 150 : 304, 960, 416)}
+    ${p.get('deer') ? place(reindeer({ name: 'Comet', fur: '#c87f39', nose: '#301c0f' }, 'happy'), 322, 520, 380, 507) : ''}`;
+  document.title = 'ready';
+} else document.getElementById('icon').innerHTML = `
+  <rect width="1024" height="1024" fill="#e8213b"/><rect width="1024" height="1024" fill="url(#grain)"/>
+  <radialGradient id="glow" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="#ff6a5a" stop-opacity=".55"/><stop offset="1" stop-color="#ff6a5a" stop-opacity="0"/></radialGradient>
+  <rect width="1024" height="1024" fill="url(#glow)"/>
+  <rect x="74" y="74" width="876" height="876" rx="200" fill="none" stroke="#fff3e6" stroke-width="9" stroke-dasharray="30 20" opacity=".85"/>
+  ${place(deer, 96, 84, 590, 787)}
+  ${place(cup, 452, 440, 520, 520)}`;
+document.title = 'ready';
+</script>

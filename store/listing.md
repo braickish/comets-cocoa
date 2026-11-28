@@ -1,0 +1,89 @@
+# Comet's Cocoa: App Store listing (draft, 2026-11-28)
+
+Everything App Store Connect asks for, with Apple's character limits. The images are in this folder;
+`tools/store/` re-renders them (`node tools/store/capture.mjs`, with the local server running).
+
+## App information
+
+| Field | Text | Limit |
+|---|---|---|
+| Name | Comet's Cocoa | 13 / 30 |
+| Subtitle | Christmas Snack Counter Rush | 28 / 30 |
+| Primary category | Games, with subcategories Family and Casual | |
+| Age rating | 4+ (no violence, ads, chat, web browsing or purchases) | |
+| Copyright | 2026 Braickish | |
+| Price | Free (or one-time paid: no ads, no in-app purchases either way) | |
+
+## Promotional text (165 / 170, can be changed any time without a review)
+
+Santa's elves and reindeer are hungry! Pour hot cocoa, cook candy pasta and get every order just right to keep the workshop on schedule all the way to Christmas Eve.
+
+## Keywords (96 / 100, comma separated, no spaces)
+
+```
+cooking,cafe,elf,elves,reindeer,santa,holiday,xmas,restaurant,diner,serve,order,kids,family,felt
+```
+
+(Words already in the name and subtitle, like christmas, cocoa, snack and counter, are left out: Apple already
+searches those.)
+
+## Description
+
+Santa's Workshop is busy, and Comet the reindeer runs the snack counter!
+
+The elves want hot cocoa and the reindeer want candy pasta, each made just the way they ordered. Serve them fast and right, or the workshop falls behind schedule.
+
+HOT COCOA FOR THE ELVES
+Pick a big or small mug, hold a lever on the brass cocoa machine to pour to the line (but not too far!), then pile on whipped cream, marshmallows, candy canes, sprinkles, chocolate drizzle and gingerbread men.
+
+CANDY PASTA FOR THE REINDEER
+Boil spaghetti, bow-ties or shells and drain them while the dial is in the green. Add cranberry sauce, snowy alfredo or mint pesto, then gumdrops, peppermints and more.
+
+24 DAYS OF DECEMBER
+Each day is a two-minute shift. New flavors and toppings arrive as December goes on, customers get hungrier and less patient, and every day you can earn up to three stars. Make it through Christmas Eve for a special thank-you from Santa.
+
+HARD MODE
+Orders are spelled out for a few seconds, then disappear. Remember who wanted what!
+
+MADE FOR FAMILIES
+- Handmade felt-toy look: stitched elves, reindeer and toppings
+- Easy to learn, tricky to perfect
+- No ads, no in-app purchases, no accounts
+- No data collected
+
+## Screenshots (iPhone 6.9", 1320 x 2868)
+
+| File | Caption |
+|---|---|
+| screenshots/iphone-6.9-1.png | Run the North Pole snack counter. Serve every elf and reindeer in time |
+| screenshots/iphone-6.9-2.png | Hot cocoa for the elves. Pour to the line, then pile on the toppings |
+| screenshots/iphone-6.9-3.png | Candy pasta for the reindeer. Drain the noodles while the dial is green |
+| screenshots/iphone-6.9-4.png | Get every order just right. Perfect orders keep Christmas on schedule |
+| screenshots/iphone-6.9-5.png | Hard mode: remember the order! Read it fast. Then it's gone |
+| screenshots/iphone-6.9-6.png | Can you save Christmas Eve? 24 days, then a thank-you from Santa |
+
+Apple scales the 6.9" set down for smaller iPhones. iPad screenshots (13", 2064 x 2752) are only needed if the
+app is offered on iPad.
+
+## App icon
+
+`icon-1024.png`: the felt title banner with Comet under it, on a snowy night sky. 1024 x 1024, square, no
+transparency (Apple rounds the corners). Other options tried are in `icon-options/` (`compare.png` shows them side by side).
+
+## Privacy
+
+- App Privacy ("nutrition label"): **Data Not Collected**. Progress is saved only on the device.
+- A privacy policy URL is still required, even for apps that collect nothing.
+
+## Still to do before submitting
+
+1. **Wrap the game as an iOS app.** It's a web game, so it needs a small native shell (for example Capacitor
+   or a WKWebView app) built in Xcode, with every file bundled inside so it works offline.
+   - Bundle the two fonts (Fredoka and Londrina Solid) instead of loading them from Google Fonts. The app
+     then makes no network requests, which keeps "Data Not Collected" accurate.
+   - Check the iPhone sound unlock, safe areas (notch and home bar) and portrait lock.
+2. **Apple Developer Program** membership ($99 a year) and an App Store Connect record. The name
+   "Comet's Cocoa" must be free there; have a backup ready, such as "Comet's Cocoa: Christmas Cafe".
+3. **Support URL and privacy policy URL**, for example two small pages under braickish.com/comets-cocoa/.
+4. **Age rating questionnaire** in App Store Connect (should come out as 4+).
+5. **Review notes:** say that it's a seasonal game and that every day can be played at any time of year.

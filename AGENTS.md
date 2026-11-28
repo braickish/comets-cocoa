@@ -99,3 +99,6 @@ Toggle on the title screen (saved as `save.hard`; `?hard=1` / `?hard=0` for test
 
 ## Christmas Eve ending
 Winning Dec 24 shows Santa's thank-you page (`#santa` in index.html, `showSanta` in game.js) instead of the end card: a felt Santa (`santa()` in characters.js) waving between an elf and a reindeer, his message, the night's stars and totals, and Replay / Start over. `?santa` opens it directly for testing.
+
+## App Store materials
+`store/`: the listing text and checklist (`listing.md`), the icon (`icon-1024.png`: the felt title banner and Comet on a snowy night, the user's pick; other options in `icon-options/`), and iPhone 6.9" screenshots (`screenshots/`). Re-render with `node tools/store/capture.mjs [icon|shots|all]` (local server running): `tools/store/icon.html` draws the icon, `frame.html?n=1..6` drives the real game into each screenshot scene under a felt caption, `icons.html` compares icon options. Not yet done: the native iOS wrapper, bundled fonts, support and privacy pages.
