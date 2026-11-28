@@ -7,7 +7,7 @@ import {
   makeRng, makeOrder, newMug, newBowl, pour, addTopping, cookState,
   grade, reaction, orderText, SCHEDULE_START, serveBoost, leavePenalty, coinsFor, drainPerSecond, starsFor,
 } from './logic.js';
-import { elf, reindeer, ICONS, TOYS, logo } from './art.js';
+import { elf, reindeer, ICONS, TOYS, TOY_CARROT, logo } from './art.js';
 import { cocoaScene, pastaScene, frontRoom, badge, mugArt, bowlArt, potArt, dialAngle } from './scene.js';
 import { Sound } from './sound.js';
 
@@ -340,8 +340,9 @@ let beltX = 0;
 const beltToys = [];
 function setupBelt() {
   belt.innerHTML = ''; beltToys.length = 0;
-  for (let i = 0; i < 40; i++) {
-    const d = document.createElement('div'); d.className = 'toy'; d.innerHTML = TOYS[i % TOYS.length];
+  for (let i = 0, k = 0; i < 40; i++) {
+    // (now and then a felt carrot for the reindeer, about one in eight)
+    const d = document.createElement('div'); d.className = 'toy'; d.innerHTML = i % 8 === 5 ? TOY_CARROT : TOYS[k++ % TOYS.length];
     belt.append(d); beltToys.push(d);
   }
 }
@@ -483,7 +484,7 @@ function step(dt) {
     if (S.seats.some((c) => !c)) spawn();
     S.spawnT = R.spawnEvery * (0.8 + S.rng() * 0.4);
   }
-  // The toy schedule.
+  // The prep schedule.
   S.meter -= drainPerSecond(S.day, waiting) * dt;
   if (S.meter <= 0) { S.meter = 0; drawHud(); return endDay(true); }
   if (S.time >= R.shift) { drawHud(); return endDay(false); }

@@ -3,7 +3,7 @@
 A family order-up game set in Santa's Workshop: you're Comet the reindeer, running the snack counter.
 Elves order hot cocoa (mug size, flavor, fill to the line, toppings); reindeer order candy pasta
 (noodles boiled just right, sauce, candy toppings). Serve them fast and right or the workshop's
-**toy schedule** falls behind. Started 2026-11-16. It's in the order-up / time-management genre, but an
+**prep schedule** falls behind. Started 2026-11-16. It's in the order-up / time-management genre, but an
 original game: don't copy any existing game's look, characters, stations or names.
 Kid-friendly; must work on phones and computers. Look (2026-11-16 restyle, the user asked for an animated-
 holiday-movie storybook feel, less cheesy; 2026-11-28, brighter, more saturated and a bit edgier): jewel
@@ -77,7 +77,7 @@ Static site, ES modules, no build step, no dependencies.
 - **Serve:** tap the customer. Whatever matches their kind (mug for elves, bowl for reindeer) goes to
   them; customers you could serve glow. They react (perfect / good / yuck with what was wrong),
   coins pop up.
-- **Toy schedule** (HUD meter, out of 100, starts at 70): drains with time and faster for each
+- **Prep schedule** (HUD meter, was "Toy schedule", out of 100, starts at 70): drains with time and faster for each
   customer waiting; served orders refill it, more for better and quicker ones. Empty = "The workshop
   fell behind!" (retry the day). Survive the shift for 1-3 stars (by how full it is). The toy belt
   under the HUD runs at a speed set by the meter.

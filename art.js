@@ -236,13 +236,61 @@ for (const k of ['cream', 'mallows', 'cane', 'sprinkles', 'drizzle', 'cookie', '
   ICONS[k] = ICONS[k].replace(/(<svg[^>]*>)([\s\S]*)<\/svg>$/, (_, open, inner) => `${open}${felt(inner)}</svg>`); // (felt toppings)
 
 // ---------- The toy line (the schedule) ----------
-export const TOYS = [
-  ic(`<rect x="8" y="10" width="24" height="24" rx="3" fill="#ff3147" stroke="${INK}" stroke-width="2.4"/><text x="20" y="28" font-size="16" font-weight="900" text-anchor="middle" fill="#fff" font-family="sans-serif">A</text>`),
-  ic(`<circle cx="20" cy="20" r="13" fill="#2372d9" stroke="${INK}" stroke-width="2.4"/><path d="M7 20 h26 M20 7 q8 13 0 26" stroke="#ffcd34" stroke-width="3" fill="none"/>`),
-  ic(`<rect x="6" y="14" width="28" height="18" rx="2" fill="#29ad1d" stroke="${INK}" stroke-width="2.4"/><path d="M20 14 v18 M6 23 h28" stroke="#ffcd34" stroke-width="3.5"/><path d="M20 14 q-8 -10 -10 -2 q4 2 10 2 q8 -10 10 -2 q-4 2 -10 2" fill="none" stroke="#ffcd34" stroke-width="2.4"/>`),
-  ic(`<path d="M8 30 v-12 h16 v-6 h8 v18 z" fill="#ffcd34" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/><circle cx="13" cy="32" r="4" fill="${INK}"/><circle cx="27" cy="32" r="4" fill="${INK}"/>`),
-  ic(`<circle cx="20" cy="14" r="7" fill="#dca160" stroke="${INK}" stroke-width="2.2"/><circle cx="14" cy="8" r="3" fill="#dca160" stroke="${INK}" stroke-width="1.8"/><circle cx="26" cy="8" r="3" fill="#dca160" stroke="${INK}" stroke-width="1.8"/><ellipse cx="20" cy="29" rx="9" ry="8" fill="#dca160" stroke="${INK}" stroke-width="2.2"/>`),
-];
+// Painted wood (grain lines, a light top edge) and felt (stitched), mixed along the belt (2026-11-28, the user: more
+// wooden and felt-look toys, and now and then a felt carrot for the reindeer: TOY_CARROT).
+const WOOD = '#e2a96a', WOOD_D = '#b5773f', WOOD_L = '#f5cf98';
+const grain = (d) => `<path d="${d}" stroke="${WOOD_D}" stroke-width="1" fill="none" stroke-linecap="round" opacity=".8"/>`;
+const stitch = (d, col = '#fff6e6') => `<path d="${d}" stroke="${col}" stroke-width="1.1" stroke-dasharray="2 1.8" fill="none" stroke-linecap="round"/>`;
+const wood = {
+  train: ic(`<rect x="4" y="25" width="31" height="4" rx="1" fill="${WOOD_D}" stroke="${INK}" stroke-width="1.8"/>
+    <rect x="6" y="15" width="17" height="11" rx="3" fill="#e8213b" stroke="${INK}" stroke-width="2"/><path d="M8 17.5 h13" stroke="#fff" stroke-width="1.4" opacity=".45"/>
+    <rect x="9" y="8" width="5" height="8" rx="1" fill="#29ad1d" stroke="${INK}" stroke-width="1.8"/>
+    <rect x="22" y="7" width="12" height="19" rx="1.5" fill="${WOOD}" stroke="${INK}" stroke-width="2"/><rect x="25" y="10" width="6" height="5.5" rx="1" fill="#3b2417"/>
+    ${grain('M24 19 q4 -1.4 8 0 M24 22.5 q4 1 8 -.4')}
+    <circle cx="11" cy="31" r="4.6" fill="${WOOD}" stroke="${INK}" stroke-width="2"/><circle cx="11" cy="31" r="1.5" fill="#ffcd34"/>
+    <circle cx="27" cy="31" r="4.6" fill="${WOOD}" stroke="${INK}" stroke-width="2"/><circle cx="27" cy="31" r="1.5" fill="#ffcd34"/>`),
+  block: ic(`<path d="M7 13 l6 -6 h20 l-6 6z" fill="${WOOD_L}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M27 13 l6 -6 v20 l-6 6z" fill="${WOOD_D}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="7" y="13" width="20" height="20" fill="${WOOD}" stroke="${INK}" stroke-width="2"/>
+    <rect x="9.5" y="15.5" width="15" height="15" fill="none" stroke="#e8213b" stroke-width="1.6"/>
+    <text x="17" y="28.5" font-size="13" font-weight="900" text-anchor="middle" fill="#29ad1d" font-family="sans-serif">B</text>
+    ${grain('M14 9.5 h14 M29.5 14 v12')}`),
+  horse: ic(`<path d="M4 33 q16 7 32 0" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M4 33 q16 7 32 0" stroke="${WOOD_D}" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path d="M12 23 l-3 10 M27 23 l3 10" stroke="${INK}" stroke-width="5.4" stroke-linecap="round"/><path d="M12 23 l-3 10 M27 23 l3 10" stroke="${WOOD}" stroke-width="3" stroke-linecap="round"/>
+    <path d="M8 20 q-4 -1 -4 5" stroke="#e8213b" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <ellipse cx="19" cy="20" rx="11" ry="5.5" fill="${WOOD}" stroke="${INK}" stroke-width="2"/>
+    <path d="M26 18 l4 -10 q2 -3 5 -1 l1.5 5 q0 2 -2 2 l-3 0 l-2 6z" fill="${WOOD}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M28.5 9 q-2 4 -3 8" stroke="#e8213b" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="32" cy="10" r="1.1" fill="${INK}"/>
+    <rect x="15" y="14" width="8" height="4.4" rx="1.5" fill="#2372d9" stroke="${INK}" stroke-width="1.6"/>
+    ${grain('M11 21 q7 2 13 0')}`),
+  top: ic(`<rect x="18" y="2.5" width="4" height="8" rx="1.5" fill="${WOOD_D}" stroke="${INK}" stroke-width="1.8"/>
+    <path d="M20 38 L10 25 q-2.5 -4 0 -8 q4 -6 10 -6.5 q6 .5 10 6.5 q2.5 4 0 8z" fill="${WOOD}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M8.6 21 q11.4 4 22.8 0" stroke="#e8213b" stroke-width="3.6" fill="none"/><path d="M12 27 q8 2.6 16 0" stroke="#29ad1d" stroke-width="2.6" fill="none"/>
+    <path d="M15.5 32 q4.5 1.4 9 0" stroke="#2372d9" stroke-width="2" fill="none"/><path d="M12.5 15.5 q3.5 -2.6 7 -3" stroke="#fff" stroke-width="1.6" opacity=".55" fill="none" stroke-linecap="round"/>`),
+  soldier: ic(`<rect x="12" y="34" width="16" height="4" rx="1" fill="${WOOD_D}" stroke="${INK}" stroke-width="1.6"/>
+    <rect x="14.5" y="28" width="4.5" height="7" fill="#2372d9" stroke="${INK}" stroke-width="1.6"/><rect x="21" y="28" width="4.5" height="7" fill="#2372d9" stroke="${INK}" stroke-width="1.6"/>
+    <rect x="13" y="19" width="14" height="10" rx="1.5" fill="#e8213b" stroke="${INK}" stroke-width="1.8"/><path d="M20 20 v8" stroke="#ffcd34" stroke-width="1.6" stroke-dasharray="1.6 1.6"/>
+    <rect x="14.5" y="11.5" width="11" height="8.5" rx="2" fill="${WOOD}" stroke="${INK}" stroke-width="1.8"/>
+    <circle cx="18" cy="15" r="1" fill="${INK}"/><circle cx="22" cy="15" r="1" fill="${INK}"/><path d="M17.5 18 h5" stroke="#fff" stroke-width="1.4"/>
+    <rect x="14" y="3" width="12" height="9.5" rx="2" fill="#2b2b33" stroke="${INK}" stroke-width="1.8"/><path d="M14 10.5 h12" stroke="#ffcd34" stroke-width="1.6"/>`),
+};
+const feltToy = {
+  teddy: ic(felt(`<circle cx="12" cy="9" r="4" fill="#b8742f"/><circle cx="28" cy="9" r="4" fill="#b8742f"/>
+    <ellipse cx="20" cy="29" rx="10" ry="9" fill="#b8742f"/><ellipse cx="8.5" cy="26" rx="3.5" ry="5" fill="#b8742f" transform="rotate(25 8.5 26)"/><ellipse cx="31.5" cy="26" rx="3.5" ry="5" fill="#b8742f" transform="rotate(-25 31.5 26)"/>
+    <circle cx="20" cy="15" r="9" fill="#c98543"/><ellipse cx="20" cy="18.5" rx="4.5" ry="3.4" fill="#f0c995"/><ellipse cx="20" cy="30" rx="5.5" ry="5" fill="#f0c995"/>`)
+    + `<circle cx="16.5" cy="13.5" r="1.4" fill="#2a160a"/><circle cx="23.5" cy="13.5" r="1.4" fill="#2a160a"/><ellipse cx="20" cy="17.4" rx="1.6" ry="1.1" fill="#2a160a"/>${stitch('M20 26 v8', '#8a521d')}`),
+  stocking: ic(felt(`<path d="M14 9 h12 v14 q0 3 3 5 l3 2 q3 3 0 6 q-2.5 2 -6 0 l-9 -6 q-3 -2.5 -3 -6z" fill="#e8213b"/><rect x="12" y="4" width="16" height="8" rx="2" fill="#fffaf2"/>`)
+    + stitch('M15.5 13 v9 q0 3 3 5 l8 5.5') + `<circle cx="20" cy="20" r="2" fill="#29ad1d"/>`),
+  star: ic(felt(`<path d="M20 3 l4.8 10.2 l11 1.4 l-8.1 7.6 l2.1 11 l-9.8 -5.4 l-9.8 5.4 l2.1 -11 l-8.1 -7.6 l11 -1.4z" fill="#ffc21a" stroke="#ffc21a" stroke-width="2" stroke-linejoin="round"/>`)
+    + stitch('M20 8 l3.3 7 l7.6 1 l-5.6 5.2 l1.4 7.6 l-6.7 -3.7 l-6.7 3.7 l1.4 -7.6 l-5.6 -5.2 l7.6 -1z', '#fff3c4')),
+  ball: ic(felt(`<circle cx="20" cy="20" r="14" fill="#2372d9"/><path d="M6.5 16 q13.5 -6 27 0 v8 q-13.5 6 -27 0z" fill="#ffcd34"/><path d="M17 6.4 q-5 13.6 0 27.2 h6 q5 -13.6 0 -27.2z" fill="#e8213b"/>`)
+    + stitch('M6.5 16 q13.5 -6 27 0 M6.5 24 q13.5 6 27 0')),
+};
+export const TOY_CARROT = ic(felt(`<path d="M28 10 q6 4 2.5 9 L9 35.5 q-2.5 1.5 -1.6 -1.4 L22.5 11.5 q2.5 -3.5 5.5 -1.5z" fill="#ff8a1e"/>
+  <path d="M27 11 q-3 -8 -8 -8 q2 5 6 9z M28.5 10.5 q1 -8 6 -9 q0 6 -4.5 10z M29.5 12.5 q6 -4 9 -1 q-4 3 -8.5 2.5z" fill="#29ad1d"/>`)
+  + `<path d="M20 18 l3 2 M16.5 23.5 l3 2 M13 29 l2.6 1.8 M24 14 l2.5 1.6" stroke="#c85a0a" stroke-width="1.3" stroke-linecap="round"/>`);
+// along the belt: wood and felt taking turns
+export const TOYS = [wood.train, feltToy.teddy, wood.block, feltToy.star, wood.horse, feltToy.stocking, wood.top, feltToy.ball, wood.soldier];
 
 // ---------- The title, in felt (2026-11-28, the user: felt for the title, red or red and white, not black and green) ----------
 // 'banner': white felt letters on a red felt banner, stitched round its edge; 'letters': red felt letters with a white

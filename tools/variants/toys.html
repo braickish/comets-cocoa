@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>Belt toys</title>
+<style>body{margin:0;padding:20px;background:#2e2e33;font:600 14px sans-serif;color:#eee}.row{display:flex;flex-wrap:wrap;gap:18px}.big{width:110px;text-align:center}.big svg{width:110px;height:110px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+#belt{margin-top:24px;height:34px;background:linear-gradient(#45454c,#2e2e33);display:flex;gap:43px;padding:2px 10px;overflow:hidden}#belt svg{width:27px;height:27px;flex:none;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}</style>
+<svg width="0" height="0" style="position:absolute"><defs><pattern id="grain" width="36" height="36" patternUnits="userSpaceOnUse"><image href="../../felt.png" width="36" height="36"/></pattern></defs></svg>
+<div class="row" id="big"></div><div id="belt"></div>
+<script type="module">
+import { TOYS, TOY_CARROT } from '../../art.js';
+const names = ['wood train','felt teddy','wood block','felt star','rocking horse','felt stocking','wood top','felt ball','wood soldier'];
+big.innerHTML = [...TOYS, TOY_CARROT].map((t, i) => `<div class="big">${t}<div>${names[i] || 'felt carrot'}</div></div>`).join('');
+let k = 0; belt.innerHTML = Array.from({ length: 16 }, (_, i) => i % 8 === 5 ? TOY_CARROT : TOYS[k++ % TOYS.length]).join('');
+</script>
