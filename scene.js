@@ -103,8 +103,8 @@ function cream() {
     ${icon(ICONS.cream, -11, -36, 22)}`;
 }
 function caneCup() {
-  const c = (x, h, flip) => `<g transform="translate(${x} 0) scale(${flip ? -1 : 1} 1)"><path d="M0 -12 v${-h} q0 -10 -8 -10 q-8 0 -8 7" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>
-    <path d="M0 -12 v${-h} q0 -10 -8 -10 q-8 0 -8 7" stroke="#fd0c2b" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="4 5"/></g>`;
+  const c = (x, h, flip) => `<g transform="translate(${x} 0) scale(${flip ? -1 : 1} 1)"><path d="M0 -12 v${-h} q0 -10 -8 -10 q-8 0 -8 7" stroke="#cbbfa8" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M0 -12 v${-h} q0 -10 -8 -10 q-8 0 -8 7" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M0 -12 v${-h} q0 -10 -8 -10 q-8 0 -8 7" stroke="#fd0c2b" stroke-width="7" fill="none" stroke-linecap="butt" stroke-dasharray="5 5"/></g>`;
   return `<ellipse cx="0" cy="0" rx="22" ry="4" fill="#000" opacity=".2"/>
     ${c(-6, 30, false)}${c(6, 38, true)}${c(0, 22, false)}
     <path d="M-20 -30 h40 l-4 26 q0 4 -4 4 h-24 q-4 0 -4 -4z" fill="#29ad1d" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>

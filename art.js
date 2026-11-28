@@ -57,29 +57,54 @@ export function mug(item, { showLine = true, bare = false } = {}) {
   }
   // Toppings sit on top of the cocoa (or the cream).
   const t = item.toppings, before = out.length; // (the toppings, from here, are felt)
-  let top = surf;
+  let top = surf, creamAt = null; // (creamAt: the cream's base, half width and height, when there's cream for the rest to sit on)
   if (t.cane) out += cane(m.x + m.w - 22, surf, m.top);
   if (t.cream) {
-    const cy = Math.min(surf, m.top + 6);
-    const k = Math.round(inner.w / 18);
-    for (let i = 0; i <= k; i++) out += `<circle cx="${inner.x + 2 + (i * (inner.w - 4)) / k}" cy="${cy - 2 - (i % 2) * 4}" r="11" fill="#fffaf2" stroke="${INK}" stroke-width="2.2"/>`;
-    out += `<circle cx="${cx}" cy="${cy - 14}" r="12" fill="#fffaf2" stroke="${INK}" stroke-width="2.2"/><circle cx="${cx + 3}" cy="${cy - 26}" r="6" fill="#fffaf2" stroke="${INK}" stroke-width="2.2"/>`;
-    out += `<rect x="${inner.x}" y="${cy - 8}" width="${inner.w}" height="10" fill="#fffaf2"/>`;
-    top = cy - 18;
+    // (a piped swirl of whipped cream (the user, 2026-11-28: more realistic on the cocoa; it was a row of bubbles): three
+    // stacked tiers, each narrower, with the swirl's grooves wrapping round them, shading to the lower right, a highlight
+    // upper left, and a soft curled peak; a full mug's spills a little over the rim, a part-full one's sits in the glass)
+    const full = surf <= m.top + 6, cy = full ? m.top + 8 : surf + 2;
+    const W = inner.w / 2 + (full ? 5 : -1), H = Math.min(W * 1.15, cy - 6);
+    const CR = '#fffaf2', SH = '#efe5d2', GR = '#e2d6bf';
+    const tier = (w, yb, yt) => `M${cx - w} ${yb} C${cx - w - 4} ${yb - (yb - yt) * 0.55} ${cx - w * 0.55} ${yt} ${cx} ${yt} C${cx + w * 0.55} ${yt} ${cx + w + 4} ${yb - (yb - yt) * 0.55} ${cx + w} ${yb} C${cx + w * 0.5} ${yb + 6} ${cx - w * 0.5} ${yb + 6} ${cx - w} ${yb}Z`;
+    const tiers = [[W, cy, cy - H * 0.42], [W * 0.74, cy - H * 0.3, cy - H * 0.7], [W * 0.46, cy - H * 0.6, cy - H * 0.94]];
+    let c = '';
+    for (const [w, yb, yt] of tiers) {
+      const h = yb - yt;
+      c += `<path d="${tier(w, yb, yt)}" fill="${CR}"/>`;
+      c += `<path d="M${cx + w * 0.15} ${yb + 4} C${cx + w * 0.8} ${yb + 3} ${cx + w + 2} ${yb - h * 0.4} ${cx + w * 0.55} ${yt + h * 0.25} C${cx + w * 0.75} ${yb - h * 0.35} ${cx + w * 0.6} ${yb - 2} ${cx + w * 0.15} ${yb + 4}Z" fill="${SH}"/>`; // (shade, lower right)
+      c += `<path d="M${cx - w * 0.85} ${yb - h * 0.15} Q${cx - w * 0.1} ${yb - h * 0.05} ${cx + w * 0.75} ${yt + h * 0.35}" stroke="${GR}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`; // (the swirl's groove)
+      c += `<path d="M${cx - w * 0.7} ${yt + h * 0.55} Q${cx - w * 0.55} ${yt + h * 0.12} ${cx - w * 0.12} ${yt + h * 0.06}" stroke="#ffffff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".9"/>`; // (highlight)
+    }
+    const py = cy - H * 0.94; // (the curled peak)
+    c += `<path d="M${cx - 6} ${py + 4} C${cx - 5} ${py - 7} ${cx + 4} ${py - 12} ${cx + 9} ${py - 9} C${cx + 3} ${py - 7} ${cx + 3} ${py - 1} ${cx + 6} ${py + 4}Z" fill="${CR}"/>`;
+    c += `<path d="M${cx - 3} ${py} C${cx - 2} ${py - 6} ${cx + 3} ${py - 9} ${cx + 7} ${py - 8.5}" stroke="${GR}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+    out += c;
+    top = cy - H * 0.38; // (other toppings sit on the bottom tier's shoulder)
+    creamAt = { cy, W, H };
   }
   const n = t.mallows;
   for (let i = 0; i < n; i++) {
-    const x = cx - (n - 1) * 9 + i * 18 + (i % 2 ? 2 : -2), y = top - 6 - (i % 2) * 7;
-    out += `<rect x="${x - 7}" y="${y - 6}" width="14" height="12" rx="4" fill="#fff" stroke="${INK}" stroke-width="1.8" transform="rotate(${(i * 23) % 30 - 15} ${x} ${y})"/>`;
+    let x = cx - (n - 1) * 9 + i * 18 + (i % 2 ? 2 : -2), y = top - 6 - (i % 2) * 7;
+    if (creamAt) { const { cy: b, W: w, H: h } = creamAt, side = i % 2 ? 1 : -1, k = Math.floor(i / 2); // (tucked into the cream, either side)
+      x = cx + side * w * (0.62 - k * 0.22); y = b - h * (0.22 + k * 0.2); }
+    out += `<rect x="${x - 7}" y="${y - 6}" width="14" height="12" rx="4" fill="#fff" stroke="#d8ccb4" stroke-width="1.4" transform="rotate(${(i * 23) % 30 - 15} ${x} ${y})"/>`;
   }
   if (t.sprinkles) {
     const cols = ['#ff3147', '#29ad1d', '#ffcd34', '#2372d9', '#ffa2bd'];
     for (let i = 0; i < 16; i++) {
-      const x = inner.x + 6 + ((i * 37) % (inner.w - 12)), y = top - 2 - ((i * 13) % 12);
+      let x = inner.x + 6 + ((i * 37) % (inner.w - 12)), y = top - 2 - ((i * 13) % 12);
+      if (creamAt) { const { cy: b, W: w, H: h } = creamAt, fy = ((i * 13) % 16) / 16, tw = w * (1 - fy * 0.62); // (over the swirl, inside its outline)
+        y = b - 4 - fy * h * 0.82; x = cx - tw * 0.8 + ((i * 37) % 100) / 100 * tw * 1.5; }
       out += `<rect x="${x}" y="${y}" width="6" height="2.4" rx="1.2" fill="${cols[i % 5]}" transform="rotate(${(i * 47) % 180} ${x + 3} ${y + 1})"/>`;
     }
   }
-  if (t.drizzle) {
+  if (t.drizzle && creamAt) { // (over the cream: chocolate draped round each tier of the swirl, and a couple of drips)
+    const { cy: b, W: w, H: h } = creamAt;
+    const rows = [[w * 0.95, b - h * 0.08], [w * 0.7, b - h * 0.38], [w * 0.44, b - h * 0.66]];
+    for (const [rw, y] of rows) out += `<path d="M${cx - rw} ${y - 3} Q${cx} ${y + rw * 0.28} ${cx + rw} ${y - 5}" stroke="#682a06" stroke-width="3.4" fill="none" stroke-linecap="round"/>`;
+    out += `<path d="M${cx - w * 0.45} ${b - h * 0.08 + w * 0.08} q-1 6 1 9 M${cx + w * 0.3} ${b - h * 0.38 + w * 0.1} q1 5 -1 8" stroke="#682a06" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  } else if (t.drizzle) {
     let d = `M${inner.x + 4} ${top + 2}`;
     const steps = 8, sw = (inner.w - 8) / steps;
     for (let i = 1; i <= steps; i++) d += ` L${inner.x + 4 + i * sw} ${top + 2 - (i % 2) * 10}`;
@@ -92,8 +117,9 @@ export function mug(item, { showLine = true, bare = false } = {}) {
 function cane(x, bottom, top) {
   const y0 = Math.min(bottom, top + 40) + 10;
   const len = y0 - (top - 34);
-  return `<g><path d="M${x} ${y0} v${-len} q0 -16 -14 -16 q-12 0 -12 12" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/>
-    <path d="M${x} ${y0} v${-len} q0 -16 -14 -16 q-12 0 -12 12" stroke="#fd0c2b" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="5 6"/>
+  return `<g><path d="M${x} ${y0} v${-len} q0 -16 -14 -16 q-12 0 -12 12" stroke="#cbbfa8" stroke-width="11.5" fill="none" stroke-linecap="round"/>
+    <path d="M${x} ${y0} v${-len} q0 -16 -14 -16 q-12 0 -12 12" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <path d="M${x} ${y0} v${-len} q0 -16 -14 -16 q-12 0 -12 12" stroke="#fd0c2b" stroke-width="9" fill="none" stroke-linecap="butt" stroke-dasharray="6 6"/>
     <path d="M${x} ${y0} v${-len} q0 -16 -14 -16 q-12 0 -12 12" stroke="${INK}" stroke-width="1.2" fill="none" opacity=".4" transform="translate(4.5 0)"/></g>`;
 }
 function gingerbread(x, y, s) {
@@ -190,7 +216,7 @@ export const ICONS = {
   flavor: (id) => ic(`<path d="M8 14 h24 l-3 20 q-9 4 -18 0 z" fill="${flavorColor(id)}" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>${id === 'peppermint' ? peppermint(20, 10, 6) : ''}${id === 'white' ? '<circle cx="20" cy="24" r="3" fill="#fff" stroke="#e8d6af"/>' : ''}`),
   cream: ic(`<ellipse cx="20" cy="30" rx="15" ry="6.5" fill="#fffaf2"/><ellipse cx="20" cy="23" rx="11.5" ry="6" fill="#fffaf2"/><ellipse cx="20" cy="16" rx="7.5" ry="5" fill="#fffaf2"/><path d="M19 12 q2 -7 6 -6 q-3 1 -3 6z" fill="#fffaf2"/><path d="M10 28 q10 4 20 0 M13 21 q7 3 14 0" stroke="#e6dcc6" stroke-width="1.4" fill="none" stroke-linecap="round"/>`), // (inside its box: it ran off the right side)
   mallows: ic(`<rect x="5" y="16" width="14" height="13" rx="4" fill="#fff" stroke="${INK}" stroke-width="2"/><rect x="19" y="11" width="15" height="13" rx="4" fill="#fff" stroke="${INK}" stroke-width="2" transform="rotate(12 26 17)"/><rect x="15" y="24" width="14" height="12" rx="4" fill="#fff" stroke="${INK}" stroke-width="2"/>`),
-  cane: ic(`<path d="M24 36 v-22 q0 -9 -7 -9 q-7 0 -7 7" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M24 36 v-22 q0 -9 -7 -9 q-7 0 -7 7" stroke="#fd0c2b" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="3.5 4"/>`),
+  cane: ic(`<path d="M24 36 v-22 q0 -9 -7 -9 q-7 0 -7 7" stroke="#cbbfa8" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M24 36 v-22 q0 -9 -7 -9 q-7 0 -7 7" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M24 36 v-22 q0 -9 -7 -9 q-7 0 -7 7" stroke="#fd0c2b" stroke-width="6" fill="none" stroke-linecap="butt" stroke-dasharray="4.5 4.5"/>`),
   sprinkles: ic(['#ff3147', '#29ad1d', '#ffcd34', '#2372d9', '#ffa2bd', '#ff3147', '#29ad1d', '#2372d9'].map((c, i) => `<rect x="${7 + (i * 11) % 24}" y="${8 + (i * 7) % 24}" width="9" height="3.4" rx="1.7" fill="${c}" transform="rotate(${i * 50} ${11 + (i * 11) % 24} ${10 + (i * 7) % 24})"/>`).join('')),
   drizzle: ic(`<path d="M5 22 l6 -8 l6 10 l6 -10 l6 10 l6 -8" stroke="#682a06" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
   cookie: ic(gingerbread(7, 2, 0.62)),
