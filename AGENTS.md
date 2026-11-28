@@ -93,3 +93,6 @@ kids' art.
 
 ## Hard mode
 Toggle on the title screen (saved as `save.hard`; `?hard=1` / `?hard=0` for testing). Each order slip types the order out in words (`orderText` in logic.js, `TYPE_CPS` in game.js), stays up for `readFor(text)` seconds, then shrinks to just the name. The reading time is added to that customer's patience. Spoken names come from the `say` / `one` / `with` fields in data.js.
+
+## Difficulty
+`node tools/sim.mjs [runs]` plays whole shifts with simulated players (careful / average / new, waiting by the pot or cooking noodles while making cocoa) using the real rules, and prints win % and 3-star % per day. Run it after changing `dayRules`, `serveBoost` or `leavePenalty`. Scoring is strict early (a near miss earns little, a bad order costs) and eases to the original rules by Dec 24; early days drain faster (0.95/s on Dec 1, 1.39/s on Dec 24).

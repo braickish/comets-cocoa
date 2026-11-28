@@ -5,7 +5,7 @@ import {
 } from './data.js';
 import {
   makeRng, makeOrder, newMug, newBowl, pour, addTopping, cookState,
-  grade, reaction, orderText, SCHEDULE_START, serveBoost, LEAVE_PENALTY, coinsFor, drainPerSecond, starsFor,
+  grade, reaction, orderText, SCHEDULE_START, serveBoost, leavePenalty, coinsFor, drainPerSecond, starsFor,
 } from './logic.js';
 import { elf, reindeer, ICONS, TOYS, logo } from './art.js';
 import { cocoaScene, pastaScene, frontRoom, badge, mugArt, bowlArt, potArt, dialAngle } from './scene.js';
@@ -300,7 +300,7 @@ function serve(seat) {
   const left = Math.max(0, 1 - c.wait / c.patience);
   const r = reaction(score);
   const coins = coinsFor(score, left);
-  S.meter = Math.min(100, S.meter + serveBoost(score, left));
+  S.meter = Math.min(100, S.meter + serveBoost(score, left, S.day));
   S.coins += coins; S.served++; if (r === 'perfect') S.perfect++;
   if (c.kind === 'cocoa') { stopPour(); S.mug = null; drawMug(); } else { S.bowl = null; drawBowl(); }
   c.done = true;
@@ -329,7 +329,7 @@ function giveUp(seat) {
   drawTicket(c, (c.kind === 'pasta'
     ? ['Too slow! Back to the sleigh...', 'Never mind, Santa needs me!', "I'll go hungry, I guess."]
     : ['Too slow! Back to work...', 'Never mind, the toys need me!', "I'll go hungry, I guess."])[S.rng.int(0, 2)], 'bad');
-  S.meter -= LEAVE_PENALTY; S.left++;
+  S.meter -= leavePenalty(S.day); S.left++;
   Sound.leave();
   leave(seat, 1.8);
 }

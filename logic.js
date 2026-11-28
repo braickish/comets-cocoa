@@ -2,7 +2,7 @@
 // Node tests can import it.
 import {
   MUG_SIZES, FLAVORS, COCOA_TOPPINGS, NOODLES, SAUCES, PASTA_TOPPINGS,
-  FILL_OK, FILL_SPILL, COOK_PERFECT, dayRules,
+  FILL_OK, FILL_SPILL, COOK_PERFECT, LAST_DAY, dayRules,
 } from './data.js';
 
 // Small seeded random generator (mulberry32).
@@ -173,11 +173,18 @@ export function reaction(score) {
 // order fills it, more for a better order and for a faster one. Empty = the
 // workshop has fallen behind and the day is lost.
 export const SCHEDULE_START = 70;
-export function serveBoost(score, patienceLeft) {
+// Getting it exactly right matters most (2026-11-28, the user: a little harder): a perfect order is +14 and up to +8
+// for speed. Early on, a near miss earns little and a bad order costs you; that eases off day by day (lenient
+// = the original rules) because the late days are already hard: their drain is about what a perfect order earns.
+const lenience = (day) => (Math.max(1, Math.min(LAST_DAY, day)) - 1) / (LAST_DAY - 1); // 0 on Dec 1 .. 1 on Dec 24
+const mix = (strict, lenient, day) => strict + (lenient - strict) * lenience(day);
+export function serveBoost(score, patienceLeft, day) {
   // patienceLeft is 0..1 of their patience still unused.
-  return score * 14 + (score >= 0.65 ? 6 * patienceLeft : 0) - (score < 0.65 ? 4 : 0);
+  if (score >= 0.95) return 14 + 8 * patienceLeft;
+  if (score >= 0.65) return mix(6 + 4 * patienceLeft, score * 14 + 6 * patienceLeft, day);
+  return mix(-4, score * 14 - 4, day);
 }
-export const LEAVE_PENALTY = 12;
+export const leavePenalty = (day) => mix(15, 12, day);
 export function coinsFor(score, patienceLeft) {
   if (score < 0.65) return 1;
   return Math.round(4 + score * 6 + patienceLeft * 5);

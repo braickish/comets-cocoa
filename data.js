@@ -91,7 +91,9 @@ export function dayRules(day) {
     cocoaToppings: [1, Math.min(4, 1 + Math.floor((d + 1) / 3))],
     pastaToppings: [1, Math.min(3, 1 + Math.floor(d / 4))],
     maxCount: Math.min(5, 2 + Math.floor(d / 3)), // most marshmallows/gumdrops in one order
-    drain: 0.55 + d * 0.035, // schedule meter lost per second, just from time passing (out of 100)
+    // Schedule meter lost per second, just from time passing (out of 100). (2026-11-28, the user: a little harder:
+    // faster on early days, so 3 stars takes care; the same 1.39 on Christmas Eve. Check with tools/sim.mjs.)
+    drain: 0.95 + (d - 1) * 0.019,
     waitDrain: 0.12, // extra per second for each customer waiting
   };
 }
