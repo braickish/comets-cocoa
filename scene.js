@@ -3,6 +3,7 @@
 // sauce bottles and candy jars. Each scene is one SVG (520 x 440, counter top at
 // y = 330). Anything you can tap is a <g class="hit" data-act="...">; game.js
 // listens on the whole SVG and fills the slots (#mug-slot, #pot-slot, ...).
+import { grainOn } from './felt.js';
 import { MUG_SIZES, FLAVORS, COCOA_TOPPINGS, NOODLES, SAUCES, PASTA_TOPPINGS, COOK_PERFECT } from './data.js';
 import { mug, bowl, pot, ICONS, peppermint } from './art.js';
 
@@ -302,7 +303,7 @@ export function frontRoom() {
   // page's #felt / #felt-flat filters); the window frame and the brass lamps stay smooth; the falling snow too)
   const house = (x, y, w, h, roof, lean) => `<g transform="translate(${x} ${y}) rotate(${lean})">
     <rect x="${-w / 2}" y="${-h}" width="${w}" height="${h}" fill="#225a6b"/><rect x="${-w / 2}" y="${-h}" width="${w}" height="${h}" fill="url(#grain)"/>
-    <path d="M${-w / 2 - 6} ${-h} q${w / 2} ${-h * 0.9} ${w / 2 + 6} ${-h * 0.8} q${w / 2 - 4} ${h * 0.3} ${w / 2 + 6} ${h * 0.8}z" fill="#fceed0"/><path d="M${-w / 2 - 6} ${-h} q${w / 2} ${-h * 0.9} ${w / 2 + 6} ${-h * 0.8} q${w / 2 - 4} ${h * 0.3} ${w / 2 + 6} ${h * 0.8}z" fill="url(#grain)"/>
+    <path d="M${-w / 2 - 6} ${-h} q${w / 2} ${-h * 0.9} ${w / 2 + 6} ${-h * 0.8} q${w / 2 - 4} ${h * 0.3} ${w / 2 + 6} ${h * 0.8}z" fill="#fceed0"/><path d="M${-w / 2 - 6} ${-h} q${w / 2} ${-h * 0.9} ${w / 2 + 6} ${-h * 0.8} q${w / 2 - 4} ${h * 0.3} ${w / 2 + 6} ${h * 0.8}z" fill="url(#grain)" opacity="${grainOn('#fceed0')}"/>
     <rect x="${-w / 4 - 5}" y="${-h * 0.62}" width="10" height="13" rx="3" fill="#ffd371" class="glowwin"/>
     <rect x="${w / 4 - 5}" y="${-h * 0.62}" width="10" height="13" rx="3" fill="#ffd371"/>
     <path d="M${roof} ${-h * 1.5} v${-h * 0.4}" stroke="#225a6b" stroke-width="6"/></g>`;
@@ -323,12 +324,12 @@ export function frontRoom() {
     <clipPath id="fr-win"><path d="M318 320 V120 q-4 -96 186 -100 q176 8 178 104 V320z"/></clipPath></defs>
     <rect width="1000" height="320" fill="url(#fr-paper)"/><rect width="1000" height="320" fill="url(#grain)"/>
     <g clip-path="url(#fr-win)"><rect x="300" y="0" width="400" height="320" fill="url(#fr-sky)"/><rect x="300" y="0" width="400" height="320" fill="url(#grain)"/>
-      <path d="M610 56 a22 22 0 1 0 22 26 a20 20 0 1 1 -22 -26z" fill="#fff6d8"/><path d="M610 56 a22 22 0 1 0 22 26 a20 20 0 1 1 -22 -26z" fill="url(#grain)"/>
+      <path d="M610 56 a22 22 0 1 0 22 26 a20 20 0 1 1 -22 -26z" fill="#fff6d8"/><path d="M610 56 a22 22 0 1 0 22 26 a20 20 0 1 1 -22 -26z" fill="url(#grain)" opacity="${grainOn('#fff6d8')}"/>
       <circle cx="380" cy="80" r="1.6" fill="#fff"/><circle cx="450" cy="56" r="1.2" fill="#fff"/><circle cx="540" cy="96" r="1.4" fill="#fff"/><circle cx="660" cy="130" r="1.2" fill="#fff"/>
-      <path d="M300 250 q80 -60 170 -20 q90 40 230 -30 V320 H300z" fill="#d5ebee"/><path d="M300 250 q80 -60 170 -20 q90 40 230 -30 V320 H300z" fill="url(#grain)"/>
+      <path d="M300 250 q80 -60 170 -20 q90 40 230 -30 V320 H300z" fill="#d5ebee"/><path d="M300 250 q80 -60 170 -20 q90 40 230 -30 V320 H300z" fill="url(#grain)" opacity="${grainOn('#d5ebee')}"/>
       ${house(390, 238, 44, 50, 10, -6)}${house(560, 226, 52, 64, -12, 5)}${house(640, 208, 36, 40, 6, -9)}
       <path d="M470 240 q-6 -40 4 -70 q10 -20 0 -40" stroke="#084250" stroke-width="6" fill="none" stroke-linecap="round"/>
-      <path d="M300 290 q120 -50 220 -10 q100 40 180 -10 V320 H300z" fill="#fceed0"/><path d="M300 290 q120 -50 220 -10 q100 40 180 -10 V320 H300z" fill="url(#grain)"/>
+      <path d="M300 290 q120 -50 220 -10 q100 40 180 -10 V320 H300z" fill="#fceed0"/><path d="M300 290 q120 -50 220 -10 q100 40 180 -10 V320 H300z" fill="url(#grain)" opacity="${grainOn('#fceed0')}"/>
       ${snow}</g>
     <path d="M318 320 V120 q-4 -96 186 -100 q176 8 178 104 V320" fill="none" stroke="#421b0e" stroke-width="20"/>
     <path d="M318 320 V120 q-4 -96 186 -100 q176 8 178 104 V320" fill="none" stroke="#ffc443" stroke-width="5"/>
