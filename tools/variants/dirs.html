@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><title>Character directions</title>
+<link href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@900&family=Fredoka:wght@600&display=swap" rel="stylesheet">
+<style>body{margin:0;padding:10px;background:#c3122f;font-family:Fredoka,sans-serif}.row{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.lab{width:150px;color:#fff;font-size:13px;line-height:1.15}.lab b{font:900 34px 'Londrina Solid';display:block;color:#ffe46a}.cell{width:120px;height:160px;background:#0b8790;border-radius:4px}</style>
+<div id=out></div>
+<script type=module>
+import { draw, DIRECTIONS } from './dirs.js'; import { ELVES, REINDEER } from '../../data.js';
+const cells = [['elf', ELVES[0], 'happy'], ['elf', ELVES[1], 'waiting'], ['elf', ELVES[5], 'grumpy'], ['reindeer', REINDEER[2], 'happy'], ['reindeer', REINDEER[4], 'waiting'], ['reindeer', REINDEER[6], 'grumpy'], ['reindeer', REINDEER[0], 'yay']];
+document.getElementById('out').innerHTML = DIRECTIONS.map((d) => `<div class=row><div class=lab><b>${d.key}</b>${d.name}</div>${cells.map(([k, c, m]) => `<div class=cell>${draw(d, k, c, m)}</div>`).join('')}</div>`).join('');
+</script>

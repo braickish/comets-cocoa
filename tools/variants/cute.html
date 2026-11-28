@@ -1,0 +1,14 @@
+<!doctype html><meta charset=utf-8><title>Cuter elves</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Londrina+Solid:wght@900&display=swap" rel="stylesheet">
+<style>body{margin:0;padding:10px;background:#c3122f;font-family:Fredoka,sans-serif}.row{display:flex;align-items:center;gap:6px;margin-bottom:6px}.lab{width:170px;color:#fff;font-size:13px;line-height:1.15}.lab b{font:900 26px 'Londrina Solid';display:block;color:#ffe46a}.cell{width:120px;height:160px;background:#0b8790;border-radius:4px}.cell svg{width:100%;height:100%}</style>
+<div id=out></div>
+<script type=module>
+import { draw, DIRECTIONS } from './dirs.js'; import { ELVES } from '../../data.js';
+const F = DIRECTIONS[4], cells = [[0, 'happy'], [1, 'waiting'], [2, 'grumpy'], [3, 'yay'], [5, 'happy'], [6, 'happy']];
+const B = { chubby: true, softBrows: true, fringe: true };
+const rows = [['C+D', 'small eyes, wider apart, rounded fringe', { ...B, eyeR: 7.5, gap: 13.5, fringe: 'soft' }],
+  ['E', 'cartoon irises', { ...B, cartoon: true }],
+  ['F', 'cartoon irises, eyes a little smaller', { ...B, cartoon: true, eyeR: 8.5 }],
+  ['G', 'cartoon irises, smaller, wider apart, rounded fringe', { ...B, cartoon: true, eyeR: 8, gap: 13.5, fringe: 'soft' }]];
+document.getElementById('out').innerHTML = rows.map(([k, n, o]) => `<div class=row><div class=lab><b>${k}</b>${n}</div>${cells.map(([i, m]) => `<div class=cell>${draw(F, 'elf', ELVES[i], m, o)}</div>`).join('')}</div>`).join('');
+</script>

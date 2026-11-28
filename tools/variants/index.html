@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><title>Character variants</title>
+<link href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@900&family=Fredoka:wght@600&display=swap" rel="stylesheet">
+<style>body{margin:0;padding:10px;background:#c3122f;font-family:Fredoka,sans-serif}.row{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.lab{width:150px;color:#fff;font-size:14px;line-height:1.15}.lab b{font:900 34px 'Londrina Solid';display:block;color:#ffe46a}.cell{width:120px;height:160px;background:#0b8790;border-radius:4px}</style>
+<div id=out></div>
+<script type=module>
+import { elf, reindeer, VARIANTS } from './chars.js'; import { ELVES, REINDEER } from '../../data.js';
+const cells = [['e', 0, 'happy'], ['e', 1, 'waiting'], ['e', 2, 'grumpy'], ['r', 2, 'happy'], ['r', 4, 'waiting'], ['r', 6, 'grumpy'], ['r', 0, 'yay']];
+document.getElementById('out').innerHTML = VARIANTS.map((v) => `<div class=row><div class=lab><b>${v.key}</b>${v.name}</div>${cells.map(([k, i, m]) => `<div class=cell>${k === 'e' ? elf(ELVES[i], m, { ...v.o }) : reindeer(REINDEER[i], m, { ...v.o })}</div>`).join('')}</div>`).join('');
+</script>

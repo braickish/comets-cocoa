@@ -8,9 +8,11 @@ original game: don't copy any existing game's look, characters, stations or name
 Kid-friendly; must work on phones and computers. Look (2026-11-16 restyle, the user asked for an animated-
 holiday-movie storybook feel, less cheesy; 2026-11-28, brighter, more saturated and a bit edgier): jewel
 teal, crimson, chartreuse, gold and cream with near-black ink outlines and hard offset shadows; crooked,
-hand-cut shapes; Londrina Solid (uppercase) for display type, Fredoka for text. Characters are furry
-(tufted outlines, `furPath` in art.js, seeded by name), with big glossy eyes with coloured irises and heavy
-brows. Inspired by that film style only: no characters, places or designs from any film.
+hand-cut shapes; Londrina Solid (uppercase) for display type, Fredoka for text. Characters (2026-11-28, after many
+tries) are felt toys: reindeer as stitched felt pieces with big white felt eyes (iris low and a little in, two shines:
+big upper left, small lower right), elves as little kawaii felt dolls (solid dark eyes with lashes, felt bangs, rosy
+cheeks, a cuffed cap with a floppy tip and pom-pom, no white hats, round body). Elves' moods stay mild (worst: a small
+pout). Inspired by film/toy styles only: no characters, places or designs from any film.
 `tools/recolor.mjs` was the one-off script that pushed every colour more saturated.
 
 ## Run
@@ -37,8 +39,9 @@ Static site, ES modules, no build step, no dependencies.
 - `logic.js`: pure rules (tested): seeded rng, `makeOrder`, building (`newMug`, `pour`, `newBowl`,
   `addTopping`), `cookState` (crunchy → perfect → mushy), `grade` (score 0..1 plus friendly notes on
   what was wrong), the schedule (`serveBoost`, `LEAVE_PENALTY`, `drainPerSecond`, `starsFor`), coins.
-- `art.js`: all drawing as SVG strings: elves and reindeer with moods (eyelids droop and brows knit as
-  patience runs out), the glass mug (so you can see the fill line), the bowl, the pot, ticket icons,
+- `characters.js`: the customers in felt, `elf(look, mood)` / `reindeer(look, mood)` (SVG strings, class `char`).
+  Worked out in `tools/variants/` (sheets of directions and tweaks; `compare.html`, `felt.html`, `together.html`).
+- `art.js`: all other drawing as SVG strings (re-exports `elf`/`reindeer`): the glass mug (so you can see the fill line), the bowl, the pot, ticket icons,
   toys for the belt. `mug`/`bowl`/`pot` take `{ bare: true }` to return shapes for a scene.
 - `scene.js`: the two stations as illustrated SVG scenes (520 x 440, counter top at y 330): the cocoa
   station (mug shelf, brass cocoa machine with a lever per flavor, topping containers on the counter

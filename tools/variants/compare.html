@@ -1,0 +1,14 @@
+<!doctype html><meta charset=utf-8><title>Characters: previous vs clay vs felt</title>
+<link href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@900&family=Fredoka:wght@600&display=swap" rel="stylesheet">
+<style>body{margin:0;padding:10px;background:#c3122f;font-family:Fredoka,sans-serif}.row{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.lab{width:150px;color:#fff;font-size:13px;line-height:1.15}.lab b{font:900 30px 'Londrina Solid';display:block;color:#ffe46a}.cell{width:120px;height:160px;background:#0b8790;border-radius:4px}.cell svg{width:100%;height:100%}</style>
+<div id=out></div>
+<script type=module>
+import { draw, DIRECTIONS } from './dirs.js'; import { ELVES, REINDEER } from '../../data.js';
+import { elf as oldElf, reindeer as oldDeer } from './old-art.js'; import { ELVES as OE, REINDEER as OR } from './old-data.js';
+const cells = [['elf', 0, 'happy'], ['elf', 1, 'waiting'], ['elf', 5, 'grumpy'], ['reindeer', 2, 'happy'], ['reindeer', 4, 'waiting'], ['reindeer', 6, 'grumpy'], ['reindeer', 0, 'yay']];
+const rows = [['Previous', 'before today', (k, i, m) => (k === 'elf' ? oldElf(OE[i], m) : oldDeer(OR[i], m))],
+  ['Clay', 'chunky matte, clay eyes', (k, i, m) => draw(DIRECTIONS[2], k, k === 'elf' ? ELVES[i] : REINDEER[i], m)],
+  ['Felt', 'stitched felt, felt eyes', (k, i, m) => draw(DIRECTIONS[4], k, k === 'elf' ? ELVES[i] : REINDEER[i], m)]];
+document.getElementById('out').innerHTML = rows.map(([n, d, f]) => `<div class=row><div class=lab><b>${n}</b>${d}</div>${cells.map(([k, i, m]) => `<div class=cell>${f(k, i, m)}</div>`).join('')}</div>`).join('');
+</script>

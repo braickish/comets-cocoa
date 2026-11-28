@@ -1,0 +1,3 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;padding:8px;background:#c3122f;display:flex;gap:8px}.cell{width:300px;height:400px;background:#0b8790}.cell svg{width:100%;height:100%}</style><div id=o style="display:flex;gap:8px"></div>
+<script type=module>import { draw, DIRECTIONS } from './dirs.js'; import { ELVES, REINDEER } from '../../data.js';
+document.getElementById('o').innerHTML = [['elf', ELVES[0], 'happy'], ['reindeer', REINDEER[0], 'happy'], ['reindeer', REINDEER[6], 'grumpy']].map(([k, c, m]) => `<div class=cell>${draw(DIRECTIONS[4], k, c, m)}</div>`).join('');</script>
