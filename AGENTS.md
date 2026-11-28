@@ -96,3 +96,6 @@ Toggle on the title screen (saved as `save.hard`; `?hard=1` / `?hard=0` for test
 
 ## Difficulty
 `node tools/sim.mjs [runs]` plays whole shifts with simulated players (careful / average / new, waiting by the pot or cooking noodles while making cocoa) using the real rules, and prints win % and 3-star % per day. Run it after changing `dayRules`, `serveBoost` or `leavePenalty`. Scoring: a near miss earns little (+4-6 on Dec 1, +7-12 by Dec 24) and a bad order always costs (-6 easing to -4); early days drain faster (0.95/s on Dec 1, 1.39/s on Dec 24).
+
+## Christmas Eve ending
+Winning Dec 24 shows Santa's thank-you page (`#santa` in index.html, `showSanta` in game.js) instead of the end card: a felt Santa (`santa()` in characters.js) waving between an elf and a reindeer, his message, the night's stars and totals, and Replay / Start over. `?santa` opens it directly for testing.

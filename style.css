@@ -252,3 +252,20 @@ svg { display: block; width: 100%; height: 100%; }
 .card p.mode-note { margin: 8px auto 0; max-width: 300px; font-size: 13px; opacity: .8; }
 .hard-tag { display: inline-block; margin: 2px 0 4px; padding: 3px 12px; border: 2px solid var(--ink); border-radius: 999px; background: var(--cran); color: var(--cream); font: 900 14px var(--display); letter-spacing: .03em; text-transform: uppercase; }
 .hard-tag[hidden] { display: none; }
+
+/* Christmas Eve won: Santa's thank-you (a snowy felt night, Santa waving between an elf and a reindeer) */
+.santa-card { padding-top: 0; overflow: hidden auto; }
+.santa-scene { position: relative; height: 210px; margin: 0 -24px 10px; overflow: hidden;
+  background: url(felt.png) 0 0 / 36px, linear-gradient(#07394a, #0b5f73 70%, #f6f3d8 70.5%, #fffdf0); background-blend-mode: soft-light, normal; }
+.santa-scene .char { display: block; width: 100%; height: 100%; }
+.santa-scene > div { position: absolute; bottom: 4px; will-change: transform; }
+.sc-santa { left: 50%; width: 168px; height: 189px; margin-left: -84px; animation: bob 2.4s ease-in-out infinite; }
+.sc-elf { left: 4%; width: 84px; height: 112px; animation: bob 2.1s ease-in-out -.6s infinite; }
+.sc-deer { right: 4%; width: 92px; height: 123px; animation: bob 2.6s ease-in-out -1.2s infinite; }
+.santa-scene i { position: absolute; top: -8px; width: 5px; height: 5px; border-radius: 50%; background: #fff; opacity: .85; animation: santa-snow linear infinite; }
+@keyframes santa-snow { to { transform: translateY(150px); opacity: 0; } }
+.santa-card h1 { margin: 4px 0 0; }
+.card p.santa-says { margin: 8px 0 2px; font-size: 17px; font-style: italic; }
+.card p.santa-sign { margin: 0 0 10px; font: 900 20px var(--display); color: var(--cran); text-align: right; padding-right: 12%; }
+.card p.santa-stats { margin: 0 0 14px; font-size: 14px; opacity: .85; }
+.stars-mini b { color: #d8cfb2; margin-right: 1px; } .stars-mini b.on { color: var(--brass); -webkit-text-stroke: 1px var(--brass-dark); }

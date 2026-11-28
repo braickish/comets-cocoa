@@ -151,3 +151,37 @@ function doll(c, mood) {
 
 export const elf = (c, mood = 'happy') => doll(c, mood);
 export const reindeer = (c, mood = 'happy') => felt({ ...rig('reindeer', c), o: {} }, mood);
+
+// ---------- Santa (the Christmas Eve thank-you page), the same felt as the elves ----------
+// (2026-11-28, the user: Santa appears at the end and thanks you; styled in the same felt approach.) Jolly closed eyes,
+// a fluffy felt beard and moustache, a red felt-ball nose, rosy cheeks, a floppy cap with a pom-pom, waving.
+export function santa() {
+  const K = kit(5150), SKIN = '#ffd2ab', RED = '#e8213b', RED_D = '#b8122a';
+  const out = []
+    // suit, fur down the front, belt and buckle
+    .concat(K.fp(`M26 180 Q26 128 80 120 Q134 128 134 180Z`, RED))
+    .concat(K.fp(`M72 124 h16 v56 h-16z`, CREAM))
+    .concat(K.fp(`M31 152 Q80 146 129 152 l1 12 Q80 158 30 164z`, '#2b2228'))
+    .concat(K.fp(`M69 147 h22 v17 h-22z`, '#ffc21a'), `<rect x="74" y="151.5" width="12" height="8" fill="#2b2228"/>`)
+    // the waving arm: sleeve, fur cuff, mitten
+    .concat(K.fp(`M112 132 Q128 120 134 100 l14 6 Q142 132 122 146z`, RED))
+    .concat(K.fp(fuzz(141, 101, 10, 6, 10, 1.4, 31), CREAM))
+    .concat(K.fp(ell(143, 86, 9, 11), '#29ad1d'), K.fp(ell(134, 88, 3.6, 5.5), '#29ad1d'))
+    // beard (a cloud), the face window, cheeks
+    .concat(K.fp(fuzz(80, 104, 40, 36, 18, 3, 77), CREAM))
+    .concat(K.fp(ell(80, 86, 25, 18), SKIN))
+    .concat(`<ellipse cx="62" cy="94" rx="6" ry="4" fill="${BLUSH}" opacity=".7"/><ellipse cx="98" cy="94" rx="6" ry="4" fill="${BLUSH}" opacity=".7"/>`)
+    // jolly eyes (closed, smiling), fluffy brows
+    .concat([-1, 1].map((s) => `<path d="M${80 + s * 10 - 5} ${88} q5 -6 10 0" stroke="${INK}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`).join(''))
+    .concat(K.fp(fuzz(69, 79, 7, 2.6, 7, 1, 5), CREAM), K.fp(fuzz(91, 79, 7, 2.6, 7, 1, 6), CREAM))
+    // "ho ho": an open smile, then the moustache over it, then the nose
+    .concat(`<ellipse cx="80" cy="111" rx="5.5" ry="4.2" fill="#b0283a" stroke="${INK}" stroke-width="1.6"/><ellipse cx="80" cy="113" rx="3" ry="1.6" fill="#ff7d8e"/>`)
+    .concat(K.fp(`M80 101 q-8 -6 -18 -2 q-8 4 -6 10 q3 -4 10 -3 q9 1 14 -5z`, CREAM), K.fp(`M80 101 q8 -6 18 -2 q8 4 6 10 q-3 -4 -10 -3 q-9 1 -14 -5z`, CREAM))
+    .concat(`<ellipse cx="80" cy="97" rx="6.5" ry="5.2" fill="#ef4b5a" filter="url(#felt)"/><path d="M76.5 95 q1.5 -2 4 -2.4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".85"/>`)
+    // the cap: a floppy tip to the right, a fur cuff, a pom-pom
+    .concat(K.fp(`M47 72 C44 34 78 14 104 20 C122 25 132 40 136 56 C126 49 116 47 112 53 C116 60 116 67 114 72 Q80 58 47 72Z`, RED))
+    .concat(K.fp(`M104 20 C122 25 132 40 136 56 C128 51 120 49 115 52 C118 40 114 28 104 20Z`, RED_D))
+    .concat(K.fp(`M41 80 Q80 62 119 80 Q123 71 119 61 Q80 45 41 61 Q37 71 41 80Z`, CREAM))
+    .concat(K.fp(fuzz(136, 58, 10, 10, 16, 1.4, 9), CREAM));
+  return `<svg viewBox="0 0 160 180" class="char" xmlns="http://www.w3.org/2000/svg">${expandFelt(out.join(''))}</svg>`;
+}

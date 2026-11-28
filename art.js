@@ -14,7 +14,7 @@ const sauceColor = (id) => SAUCES.find((s) => s.id === id)?.color ?? '#dc0426';
 
 // ---------- The customers ----------
 // Elves and reindeer live in characters.js (felt, 2026-11-28).
-export { elf, reindeer } from './characters.js';
+export { elf, reindeer, santa } from './characters.js';
 
 // ---------- Cocoa mug (glass, so you can see how full it is) ----------
 const MUG = {

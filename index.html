@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Londrina+Solid:wght@400;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 <!-- Felt (2026-11-28): the grain, an image (felt.png, black speckles) tiled as a pattern that felt pieces are overlaid with
@@ -82,6 +82,16 @@
     <div class="card-btns"><button id="end-next" class="big">Next day</button><button id="end-retry" class="big alt">Try again</button></div>
   </div>
 </div>
-<script type="module" src="game.js?v=16"></script>
+<div class="overlay" id="santa" hidden>
+  <div class="card santa-card">
+    <div class="santa-scene" id="santa-scene"></div>
+    <h1>Merry Christmas, Comet!</h1>
+    <p class="santa-says">“Ho ho ho! Thank you for taking such good care of the elves and reindeer. Every toy is made and the sleigh is packed and ready to fly thanks to you. You kept the magic of Christmas alive!”</p>
+    <p class="santa-sign">Santa</p>
+    <p id="santa-stats" class="santa-stats"></p>
+    <div class="card-btns"><button id="santa-again" class="big">Replay Christmas Eve</button><button id="santa-restart" class="big alt">Start over</button></div>
+  </div>
+</div>
+<script type="module" src="game.js?v=17"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@ import {
   makeRng, makeOrder, newMug, newBowl, pour, addTopping, cookState,
   grade, reaction, orderText, SCHEDULE_START, serveBoost, leavePenalty, coinsFor, drainPerSecond, starsFor,
 } from './logic.js';
-import { elf, reindeer, ICONS, TOYS, TOY_CARROT, logo } from './art.js';
+import { elf, reindeer, santa, ICONS, TOYS, TOY_CARROT, logo } from './art.js';
 import { cocoaScene, pastaScene, frontRoom, badge, mugArt, bowlArt, potArt, dialAngle } from './scene.js';
 import { Sound } from './sound.js';
 
@@ -421,9 +421,21 @@ function endDay(lost) {
   $('end-next').hidden = lost || won;
   $('end-next').textContent = `On to December ${S.day + 1}`;
   $('end-retry').textContent = lost ? 'Try again' : won ? 'Play Christmas Eve again' : 'Replay this day';
-  $('end').hidden = false;
   lost ? Sound.dayLost() : Sound.dayWon();
+  if (won) return showSanta(stars);
+  $('end').hidden = false;
 }
+// ---------- Christmas Eve won: Santa says thank you ----------
+function showSanta(stars) {
+  S.phase = 'end';
+  $('santa-scene').innerHTML = `<div class="sc-elf">${elf(ELVES[0], 'yay')}</div><div class="sc-santa">${santa()}</div><div class="sc-deer">${reindeer({ fur: '#c87f39', nose: '#301c0f' }, 'yay')}</div>`
+    + Array.from({ length: 22 }, (_, i) => `<i style="left:${(i * 37) % 100}%;animation-delay:${-((i * 0.7) % 6)}s;animation-duration:${5 + (i % 4)}s"></i>`).join('');
+  $('santa-stats').innerHTML = `<span class="stars-mini">${[0, 1, 2].map((i) => `<b class="${i < stars ? 'on' : ''}">★</b>`).join('')}</span> Christmas Eve: ${S.served} orders, ${S.perfect} perfect, ${S.coins} coins`;
+  for (const id of ['title', 'intro', 'end']) $(id).hidden = true;
+  $('santa').hidden = false;
+}
+$('santa-again').addEventListener('click', () => { Sound.unlock(); $('santa').hidden = true; showIntro(LAST_DAY); });
+$('santa-restart').addEventListener('click', () => { Sound.unlock(); $('santa').hidden = true; showIntro(1); });
 $('end-next').addEventListener('click', () => { Sound.unlock(); showIntro(S.day + 1); });
 $('end-retry').addEventListener('click', () => { Sound.unlock(); showIntro(S.day); });
 $('intro-go').addEventListener('click', () => { Sound.unlock(); startDay(); });
@@ -512,6 +524,7 @@ $('title-art').innerHTML = reindeer({ fur: '#c87f39', nose: '#301c0f' }, 'yay');
 if (save.day > 1) { $('continue').hidden = false; $('continue').textContent = `Continue: December ${save.day}`; }
 setupBelt(); buildScenes(); drawMug(); drawBowl(); drawPot(); drawHud();
 // Test shortcuts: ?day=5 jumps straight into that day.
-if (params.has('day')) { showIntro(Number(params.get('day')) || 1); if (params.has('go')) startDay(); }
+if (params.has('santa')) showSanta(3); // (test shortcut: ?santa shows the Christmas Eve thank-you page)
+else if (params.has('day')) { showIntro(Number(params.get('day')) || 1); if (params.has('go')) startDay(); }
 window.__S = S; window.__serve = serve; window.__act = act;
 requestAnimationFrame(frame);
