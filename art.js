@@ -3,6 +3,11 @@ import { FLAVORS, SAUCES, FILL_OK } from './data.js';
 
 const svg = (vb, inner, cls = '') => `<svg viewBox="${vb}" class="${cls}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
 const INK = '#1c2421'; // (near-black ink outlines, 2026-11-28 restyle)
+// Felt (2026-11-28, the user: felt beyond the characters): soft things (toppings, candy) are felt, through the page's
+// shared #felt filter (index.html): their ink outlines dropped, the felt grain and a soft shadow instead. Hard and shiny
+// things (glass, brass, the pot, coins) stay smooth.
+const FELT_INK = new RegExp(` stroke="${INK}"( stroke-width="[\\d.]+")?`, 'g');
+export const felt = (s) => `<g filter="url(#felt)">${s.replace(FELT_INK, '')}</g>`;
 const flavorColor = (id) => (id === 'mixed' ? '#a26e47' : FLAVORS.find((f) => f.id === id)?.color ?? '#823910');
 const sauceColor = (id) => SAUCES.find((s) => s.id === id)?.color ?? '#dc0426';
 
@@ -50,7 +55,7 @@ export function mug(item, { showLine = true, bare = false } = {}) {
     out += `<ellipse cx="${cx}" cy="${m.bot + 5}" rx="${m.w * 0.75}" ry="9" fill="${col}"/>`;
   }
   // Toppings sit on top of the cocoa (or the cream).
-  const t = item.toppings;
+  const t = item.toppings, before = out.length; // (the toppings, from here, are felt)
   let top = surf;
   if (t.cane) out += cane(m.x + m.w - 22, surf, m.top);
   if (t.cream) {
@@ -80,6 +85,7 @@ export function mug(item, { showLine = true, bare = false } = {}) {
     out += `<path d="${d}" stroke="#682a06" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
   }
   if (t.cookie) out += gingerbread(m.x - 6, m.top - 14, 0.9);
+  out = out.slice(0, before) + felt(out.slice(before));
   return bare ? out : svg('0 0 200 200', out);
 }
 function cane(x, bottom, top) {
@@ -91,7 +97,7 @@ function cane(x, bottom, top) {
 }
 function gingerbread(x, y, s) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M20 4 a9 9 0 1 1 0.1 0 M10 20 h20 l12 8 l-4 6 l-8 -4 v10 l8 14 l-6 4 l-10 -12 l-6 0 l-10 12 l-6 -4 l8 -14 v-10 l-8 4 l-4 -6 z" fill="#de7723" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M29 13 a9 9 0 1 1 -18 0 a9 9 0 1 1 18 0 M10 20 h20 l12 8 l-4 6 l-8 -4 v10 l8 14 l-6 4 l-10 -12 l-6 0 l-10 12 l-6 -4 l8 -14 v-10 l-8 4 l-4 -6 z" fill="#de7723" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
     <circle cx="17" cy="12" r="1.5" fill="${INK}"/><circle cx="23" cy="12" r="1.5" fill="${INK}"/>
     <path d="M16 16 q4 3 8 0" stroke="#fff" stroke-width="1.5" fill="none"/>
     <circle cx="20" cy="26" r="1.8" fill="#ff3147"/><circle cx="20" cy="33" r="1.8" fill="#29ad1d"/></g>`;
@@ -151,7 +157,7 @@ export function bowl(item, { bare = false } = {}) {
   out += `<ellipse cx="100" cy="86" rx="78" ry="16" fill="#f6e9cd" stroke="${INK}" stroke-width="2.6"/>`;
   if (item.noodle) out += noodles(item.noodle, item.cook, 100, 80, 140);
   if (item.sauce) out += `<path d="M58 76 q10 -22 42 -20 q34 -2 44 20 q-8 10 -42 10 q-36 0 -44 -10z" fill="${sauceColor(item.sauce)}" stroke="${INK}" stroke-width="2" opacity=".93"/>`;
-  out += pastaToppings(item.toppings, 100, 70);
+  out += felt(pastaToppings(item.toppings, 100, 70));
   return bare ? out : svg('0 0 200 160', out);
 }
 export function pot(noodle, cook, { bare = false } = {}) {
@@ -181,7 +187,7 @@ export const ICONS = {
   small: ic(`<rect x="11" y="16" width="16" height="18" rx="4" fill="#dff3ff" stroke="${INK}" stroke-width="2.4"/><path d="M27 20 q7 0 7 5 q0 5 -7 5" stroke="#f50928" stroke-width="3.4" fill="none"/>`),
   big: ic(`<rect x="7" y="6" width="22" height="30" rx="5" fill="#dff3ff" stroke="${INK}" stroke-width="2.4"/><path d="M29 12 q8 0 8 8 q0 8 -8 8" stroke="#f50928" stroke-width="3.6" fill="none"/>`),
   flavor: (id) => ic(`<path d="M8 14 h24 l-3 20 q-9 4 -18 0 z" fill="${flavorColor(id)}" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>${id === 'peppermint' ? peppermint(20, 10, 6) : ''}${id === 'white' ? '<circle cx="20" cy="24" r="3" fill="#fff" stroke="#e8d6af"/>' : ''}`),
-  cream: ic(`<path d="M6 30 q-3 -10 8 -12 q0 -10 10 -9 q8 -8 14 2 q6 4 -2 19 z" fill="#fffaf2" stroke="${INK}" stroke-width="2.2"/>`),
+  cream: ic(`<ellipse cx="20" cy="30" rx="15" ry="6.5" fill="#fffaf2"/><ellipse cx="20" cy="23" rx="11.5" ry="6" fill="#fffaf2"/><ellipse cx="20" cy="16" rx="7.5" ry="5" fill="#fffaf2"/><path d="M19 12 q2 -7 6 -6 q-3 1 -3 6z" fill="#fffaf2"/><path d="M10 28 q10 4 20 0 M13 21 q7 3 14 0" stroke="#e6dcc6" stroke-width="1.4" fill="none" stroke-linecap="round"/>`), // (inside its box: it ran off the right side)
   mallows: ic(`<rect x="5" y="16" width="14" height="13" rx="4" fill="#fff" stroke="${INK}" stroke-width="2"/><rect x="19" y="11" width="15" height="13" rx="4" fill="#fff" stroke="${INK}" stroke-width="2" transform="rotate(12 26 17)"/><rect x="15" y="24" width="14" height="12" rx="4" fill="#fff" stroke="${INK}" stroke-width="2"/>`),
   cane: ic(`<path d="M24 36 v-22 q0 -9 -7 -9 q-7 0 -7 7" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M24 36 v-22 q0 -9 -7 -9 q-7 0 -7 7" stroke="#fd0c2b" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="3.5 4"/>`),
   sprinkles: ic(['#ff3147', '#29ad1d', '#ffcd34', '#2372d9', '#ffa2bd', '#ff3147', '#29ad1d', '#2372d9'].map((c, i) => `<rect x="${7 + (i * 11) % 24}" y="${8 + (i * 7) % 24}" width="9" height="3.4" rx="1.7" fill="${c}" transform="rotate(${i * 50} ${11 + (i * 11) % 24} ${10 + (i * 7) % 24})"/>`).join('')),
@@ -199,6 +205,9 @@ export const ICONS = {
   trash: ic(`<path d="M10 12 h20 l-2 24 h-16 z" fill="#9aa5ad" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/><path d="M7 11 h26 M16 7 h8" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`),
 };
 
+for (const k of ['cream', 'mallows', 'cane', 'sprinkles', 'drizzle', 'cookie', 'gumdrops', 'peppermints', 'chips', 'carrot', 'crumbles'])
+  ICONS[k] = ICONS[k].replace(/(<svg[^>]*>)([\s\S]*)<\/svg>$/, (_, open, inner) => `${open}${felt(inner)}</svg>`); // (felt toppings)
+
 // ---------- The toy line (the schedule) ----------
 export const TOYS = [
   ic(`<rect x="8" y="10" width="24" height="24" rx="3" fill="#ff3147" stroke="${INK}" stroke-width="2.4"/><text x="20" y="28" font-size="16" font-weight="900" text-anchor="middle" fill="#fff" font-family="sans-serif">A</text>`),
@@ -207,3 +216,18 @@ export const TOYS = [
   ic(`<path d="M8 30 v-12 h16 v-6 h8 v18 z" fill="#ffcd34" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/><circle cx="13" cy="32" r="4" fill="${INK}"/><circle cx="27" cy="32" r="4" fill="${INK}"/>`),
   ic(`<circle cx="20" cy="14" r="7" fill="#dca160" stroke="${INK}" stroke-width="2.2"/><circle cx="14" cy="8" r="3" fill="#dca160" stroke="${INK}" stroke-width="1.8"/><circle cx="26" cy="8" r="3" fill="#dca160" stroke="${INK}" stroke-width="1.8"/><ellipse cx="20" cy="29" rx="9" ry="8" fill="#dca160" stroke="${INK}" stroke-width="2.2"/>`),
 ];
+
+// ---------- The title, in felt (2026-11-28, the user: felt for the title, red or red and white, not black and green) ----------
+// 'banner': white felt letters on a red felt banner, stitched round its edge; 'letters': red felt letters with a white
+// felt "COMET'S", outlined in red, straight on the card.
+export function logo(style = 'banner') {
+  const T = (txt, x, y, size, fill, extra = '') => `<text x="${x}" y="${y}" text-anchor="middle" font-family="'Londrina Solid', sans-serif" font-weight="900" font-size="${size}" fill="${fill}" ${extra}>${txt}</text>`;
+  if (style === 'banner') return svg('0 0 360 156', `
+    <g filter="url(#felt)"><path d="M18 14 L342 6 L330 78 L348 150 L12 144 L28 76Z" fill="#e8213b"/></g>
+    <path d="M26 22 L334 15 L322 78 L338 142 L22 136 L36 76Z" fill="none" stroke="#fff3e6" stroke-width="2" stroke-dasharray="7 5" opacity=".9"/>
+    <g filter="url(#felt)" transform="rotate(-3 180 78)">${T("COMET'S", 180, 70, 54, '#fffaf2')}${T('COCOA', 180, 130, 64, '#fffaf2')}</g>`, 'logo-art');
+  return svg('0 0 360 156', `
+    <g filter="url(#felt)" transform="rotate(-3 180 78)">${T("COMET'S", 180, 66, 56, '#fffaf2', 'stroke="#e8213b" stroke-width="7" paint-order="stroke" stroke-linejoin="round"')}
+    ${T('COCOA', 182, 134, 72, '#e8213b')}</g>
+    <g transform="rotate(-3 180 78)">${T('COCOA', 182, 134, 72, 'none', 'stroke="#fff3e6" stroke-width="1.4" stroke-dasharray="5 4" opacity=".8"')}</g>`, 'logo-art');
+}

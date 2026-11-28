@@ -12,7 +12,12 @@ hand-cut shapes; Londrina Solid (uppercase) for display type, Fredoka for text. 
 tries) are felt toys: reindeer as stitched felt pieces with big white felt eyes (iris low and a little in, two shines:
 big upper left, small lower right), elves as little kawaii felt dolls (solid dark eyes with lashes, felt bangs, rosy
 cheeks, a cuffed cap with a floppy tip and pom-pom, no white hats, round body). Elves' moods stay mild (worst: a small
-pout). Inspired by film/toy styles only: no characters, places or designs from any film.
+pout). Felt elsewhere too (same day): the title (white felt letters on a red felt banner, art.js `logo()`), the phone
+tabs (felt banners, CSS `--felt`), the front room (felt wall, sky, moon, hills, houses, garland, bulbs), the kitchen
+walls, and the toppings (icons, jars, on the mug and bowl). Hard and shiny things stay smooth: glass, the brass cocoa
+machine, the pot, coins, the meter. One shared felt filter in index.html (`#felt` with a soft shadow, `#felt-flat`)
+that inline SVGs use by url; art.js `felt()` wraps a piece in it and drops its ink outlines. The characters still use
+their own per-drawing filters (characters.js). Inspired by film/toy styles only: no characters, places or designs from any film.
 `tools/recolor.mjs` was the one-off script that pushed every colour more saturated.
 
 ## Run
@@ -61,7 +66,7 @@ Static site, ES modules, no build step, no dependencies.
   at `moodAt.waiting` and grumpy (scowl, shaking, steam, grumble sound) at `moodAt.grumpy` of patience
   left. Run out and they leave (schedule penalty).
 - **Cocoa:** tap a mug on the shelf (a non-empty mug must be served or tossed first), **hold** a lever
-  on the cocoa machine to pour (`POUR_RATE`), stop between the dashed line (`FILL_OK`) and the brim;
+  on the cocoa machine to pour (big levers, 2026-11-28: a held lever looks pulled toward you; no glass globe on top) (`POUR_RATE`), stop between the dashed line (`FILL_OK`) and the brim;
   past `FILL_SPILL` it overflows and has to be tossed (bin under the counter). Two flavors = "mixed".
   Tap topping containers to add (badge shows count / tick). Toppings need cocoa in first.
 - **Pasta:** tap a noodle canister to start the pot (one batch at a time), tap the pot to drain while

@@ -33,7 +33,10 @@ function defs(p) {
 // Wall, counter top and counter front, stretched far past the edges so wide or
 // tall screens just see more of the room.
 function room(p) {
+  // (the wall behind the shelves and the machine is felt (the user, 2026-11-28); the felt over the part of it a screen can
+  // show, not all 4.5 km of it: a filter's cost is its area)
   return `<rect x="-2000" y="-2000" width="4520" height="${2000 + TOP}" fill="url(#${p}-paper)"/>
+    <rect x="-700" y="-300" width="1920" height="${300 + TOP}" fill="url(#${p}-paper)" filter="url(#felt-flat)"/>
     <rect x="-2000" y="${TOP - 48}" width="4520" height="48" fill="#000" opacity=".12"/>
     <rect x="-2000" y="${TOP}" width="4520" height="2000" fill="url(#${p}-wood)"/>
     <rect x="-2000" y="${TOP - 4}" width="4520" height="16" rx="4" fill="url(#${p}-top)"/>
@@ -178,12 +181,12 @@ function sign(x, y, text, rot) {
 }
 
 // ---------- The cocoa station ----------
-const TAP_X = [190, 230, 270];
+const TAP_X = [180, 230, 280];
 export const MUG_AT = { x: 230, s: 0.6 };
 export function cocoaScene(day) {
   let out = defs('c') + `<defs><linearGradient id="jar-glass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#a4d5e7" stop-opacity=".35"/></linearGradient>
     <radialGradient id="jar-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffda91" stop-opacity=".5"/><stop offset="1" stop-color="#ffda91" stop-opacity="0"/></radialGradient>
-    <clipPath id="globe-clip"><circle cx="230" cy="92" r="38"/></clipPath></defs>`;
+    </defs>`;
   out += room('c');
   // Mug shelf, left.
   out += shelf(10, 136, 150, [[45, 'Small'], [104, 'Big']]);
@@ -193,23 +196,21 @@ export function cocoaScene(day) {
   out += sign(72, 236, 'Cocoa', -4);
   out += lantern(70, TOP);
 
-  // The cocoa machine: a brass contraption with a glass globe of cocoa on top.
+  // The cocoa machine: a tall brass body with a little dome on top (its gauge and steam pipe), and three big levers
+  // (2026-11-28, the user: bigger levers, easier to pull; no glass globe of cocoa on top).
   out += `<g class="machine">
     <ellipse cx="230" cy="${TOP + 2}" rx="96" ry="6" fill="#000" opacity=".22"/>
-    <path d="M268 60 q20 -10 18 -34 q0 -10 10 -12" stroke="${INK}" stroke-width="13" fill="none" stroke-linecap="round"/>
-    <path d="M268 60 q20 -10 18 -34 q0 -10 10 -12" stroke="url(#c-brass)" stroke-width="8" fill="none" stroke-linecap="round"/>
-    <g class="steam slow"><path d="M300 6 q-8 -8 0 -16 q8 -8 0 -16" stroke="#fff" stroke-width="4" fill="none" opacity=".55" stroke-linecap="round"/></g>
-    <circle cx="230" cy="92" r="40" fill="#e8f6ff" fill-opacity=".25" stroke="${INK}" stroke-width="2.4"/>
-    <g clip-path="url(#globe-clip)"><g class="slosh"><path d="M150 96 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 V140 H150z" fill="#823910"/></g>
-      <circle cx="212" cy="112" r="3" fill="#c16026" class="rise"/><circle cx="242" cy="120" r="2.4" fill="#c16026" class="rise d2"/></g>
-    <path d="M204 66 q8 -14 22 -16" stroke="#fff" stroke-width="5" fill="none" opacity=".6" stroke-linecap="round"/>
-    <path d="M196 128 h68 l8 14 h-84z" fill="url(#c-brass)" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>
-    <path d="M150 ${TOP} V160 q0 -18 18 -18 h124 q18 0 18 18 V${TOP} h-20 V230 q0 -10 -10 -10 h-100 q-10 0 -10 10 V${TOP}z" fill="url(#c-brass)" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M266 92 q22 -10 20 -36 q0 -10 10 -12" stroke="${INK}" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <path d="M266 92 q22 -10 20 -36 q0 -10 10 -12" stroke="url(#c-brass)" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <g class="steam slow"><path d="M300 36 q-8 -8 0 -16 q8 -8 0 -16" stroke="#fff" stroke-width="4" fill="none" opacity=".55" stroke-linecap="round"/></g>
+    <path d="M186 106 q4 -42 44 -42 q40 0 44 42z" fill="url(#c-brass)" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M196 100 q6 -26 30 -30" stroke="#fff" stroke-width="4" fill="none" opacity=".35" stroke-linecap="round"/>
+    <circle cx="230" cy="88" r="13" fill="#fceed0" stroke="${INK}" stroke-width="2"/><path d="M223 92 a9 9 0 0 1 14 0" stroke="#e10c2c" stroke-width="2" fill="none"/>
+    <g class="gauge" style="transform-origin:230px 88px"><path d="M230 88 l-7 -6" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/></g>
+    <path d="M150 ${TOP} V122 q0 -18 18 -18 h124 q18 0 18 18 V${TOP} h-20 V230 q0 -10 -10 -10 h-100 q-10 0 -10 10 V${TOP}z" fill="url(#c-brass)" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>
     <rect x="172" y="222" width="116" height="${TOP - 222}" fill="#422210" opacity=".32"/>
-    <path d="M150 ${TOP} V160 q0 -18 18 -18 h8 q-14 4 -14 22 V${TOP}z" fill="#fff" opacity=".25"/>
+    <path d="M150 ${TOP} V122 q0 -18 18 -18 h8 q-14 4 -14 22 V${TOP}z" fill="#fff" opacity=".25"/>
     <path d="M152 214 h156" stroke="${INK}" stroke-width="2" opacity=".35"/>
-    <circle cx="166" cy="168" r="11" fill="#fceed0" stroke="${INK}" stroke-width="2"/><path d="M160 172 a8 8 0 0 1 12 0" stroke="#e10c2c" stroke-width="2" fill="none"/>
-    <g class="gauge" style="transform-origin:166px 168px"><path d="M166 168 l-6 -5" stroke="${INK}" stroke-width="2" stroke-linecap="round"/></g>
     <rect x="176" y="${TOP - 10}" width="108" height="10" rx="2" fill="#7d8a93" stroke="${INK}" stroke-width="2"/>
     <path d="M186 ${TOP - 6} h88" stroke="${INK}" stroke-width="1.5" stroke-dasharray="4 4" opacity=".5"/>
     <path d="M222 222 h16 v6 q0 6 -5 8 v6 h-6 v-6 q-5 -2 -5 -8z" fill="#bf750b" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
@@ -220,14 +221,15 @@ export function cocoaScene(day) {
   // Taps: hold one to pour.
   FLAVORS.forEach((f, i) => {
     const x = TAP_X[i], locked = lockedOn(f, day);
-    const knob = f.id === 'peppermint' ? `<circle cx="0" cy="-40" r="10" fill="#fff" stroke="${INK}" stroke-width="2"/>${peppermint(0, -40, 9)}`
-      : `<circle cx="0" cy="-40" r="10" fill="${f.color}" stroke="${INK}" stroke-width="2"/><circle cx="-3" cy="-43" r="3" fill="#fff" opacity=".45"/>`;
-    out += `<g transform="translate(${x} 200)"><g class="hit tap${locked ? ' locked' : ''}" data-act="tap:${f.id}"${locked ? ` data-locked="${locked}"` : ''}>
-      <rect x="-19" y="-56" width="38" height="70" fill="transparent"/>
-      <circle cx="0" cy="0" r="7" fill="#7d8a93" stroke="${INK}" stroke-width="2"/>
-      <g class="lever"><rect x="-4" y="-34" width="8" height="34" rx="4" fill="#421b0e"/>${knob}</g>
-      <text x="0" y="17" class="tap-label">${f.name}</text>
-      ${locked ? `<g class="lock"><rect x="-19" y="-48" width="38" height="16" rx="8" fill="#421b0e" opacity=".85"/><text x="0" y="-36.5" class="lock-text">Dec ${locked}</text></g>` : ''}
+    // (big levers: a 15-unit knob on a long handle, and a big area to press: 48 x 104)
+    const knob = f.id === 'peppermint' ? `<circle cx="0" cy="-60" r="15" fill="#fff" stroke="${INK}" stroke-width="2.4"/>${peppermint(0, -60, 13.5)}`
+      : `<circle cx="0" cy="-60" r="15" fill="${f.color}" stroke="${INK}" stroke-width="2.4"/><circle cx="-4.5" cy="-64.5" r="4.5" fill="#fff" opacity=".45"/>`;
+    out += `<g transform="translate(${x} 192)"><g class="hit tap${locked ? ' locked' : ''}" data-act="tap:${f.id}"${locked ? ` data-locked="${locked}"` : ''}>
+      <rect x="-24" y="-80" width="48" height="104" fill="transparent"/>
+      <circle cx="0" cy="0" r="9" fill="#7d8a93" stroke="${INK}" stroke-width="2.2"/>
+      <g class="lever"><rect class="handle" x="-5.5" y="-50" width="11" height="50" rx="5.5" fill="#421b0e"/><g class="knob">${knob}</g></g>
+      <text x="0" y="19" class="tap-label">${f.name}</text>
+      ${locked ? `<g class="lock"><rect x="-22" y="-68" width="44" height="18" rx="9" fill="#421b0e" opacity=".85"/><text x="0" y="-55" class="lock-text">Dec ${locked}</text></g>` : ''}
     </g></g>`;
   });
   // Toppings: three on the counter, the later ones on the shelf above.
@@ -297,7 +299,9 @@ export function frontRoom() {
     const x = 300 + ((i * 137) % 400), y = (i * 53) % 260, r = 1.4 + (i % 3) * 0.9;
     return `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" class="snow" style="animation-delay:${-(i * 0.37) % 6}s;animation-duration:${5 + (i % 4)}s"/>`;
   }).join('');
-  const house = (x, y, w, h, roof, lean) => `<g transform="translate(${x} ${y}) rotate(${lean})">
+  // (felt, 2026-11-28: the wall, the sky, the moon, the hills, the houses, the garland and its bulbs are felt pieces (the
+  // page's #felt / #felt-flat filters); the window frame and the brass lamps stay smooth; the falling snow too)
+  const house = (x, y, w, h, roof, lean) => `<g transform="translate(${x} ${y}) rotate(${lean})" filter="url(#felt)">
     <rect x="${-w / 2}" y="${-h}" width="${w}" height="${h}" fill="#225a6b"/>
     <path d="M${-w / 2 - 6} ${-h} q${w / 2} ${-h * 0.9} ${w / 2 + 6} ${-h * 0.8} q${w / 2 - 4} ${h * 0.3} ${w / 2 + 6} ${h * 0.8}z" fill="#fceed0"/>
     <rect x="${-w / 4 - 5}" y="${-h * 0.62}" width="10" height="13" rx="3" fill="#ffd371" class="glowwin"/>
@@ -306,7 +310,7 @@ export function frontRoom() {
   const bulbs = Array.from({ length: 21 }, (_, i) => {
     const x = i * 50, y = 22 + Math.sin(((i % 5) / 5) * Math.PI) * 26;
     const col = ['#ff6f78', '#ffd86f', '#67f86b', '#91c4ff'][i % 4];
-    return `<g class="bulb" style="animation-delay:${(i % 4) * 0.4}s"><circle cx="${x}" cy="${y + 9}" r="9" fill="${col}" opacity=".35"/><ellipse cx="${x}" cy="${y + 9}" rx="4.5" ry="6.5" fill="${col}"/></g><rect x="${x - 3}" y="${y}" width="6" height="5" fill="#3a3a3a"/>`;
+    return `<g class="bulb" style="animation-delay:${(i % 4) * 0.4}s"><circle cx="${x}" cy="${y + 10}" r="10" fill="${col}" opacity=".3"/><ellipse cx="${x}" cy="${y + 10}" rx="5.5" ry="7.5" fill="${col}" filter="url(#felt)"/></g><rect x="${x - 3.5}" y="${y}" width="7" height="5" rx="1.5" fill="#5a5a5a" filter="url(#felt)"/>`;
   }).join('');
   const lamp = (x) => `<g transform="translate(${x} 150)"><circle r="80" fill="url(#fr-glow)"/>
     <path d="M0 -40 v18" stroke="#421b0e" stroke-width="4"/><path d="M-20 -22 h40 l-8 28 h-24z" fill="#ffc443" stroke="#421b0e" stroke-width="3" stroke-linejoin="round"/>
@@ -318,20 +322,20 @@ export function frontRoom() {
     <linearGradient id="fr-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#062a52"/><stop offset="1" stop-color="#1a78a8"/></linearGradient>
     <radialGradient id="fr-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffda91" stop-opacity=".45"/><stop offset="1" stop-color="#ffda91" stop-opacity="0"/></radialGradient>
     <clipPath id="fr-win"><path d="M318 320 V120 q-4 -96 186 -100 q176 8 178 104 V320z"/></clipPath></defs>
-    <rect width="1000" height="320" fill="url(#fr-paper)"/>
-    <g clip-path="url(#fr-win)"><rect x="300" y="0" width="400" height="320" fill="url(#fr-sky)"/>
-      <circle cx="610" cy="78" r="22" fill="#fff6d8"/><circle cx="620" cy="72" r="20" fill="#0b4755"/>
+    <rect width="1000" height="320" fill="url(#fr-paper)" filter="url(#felt-flat)"/>
+    <g clip-path="url(#fr-win)"><rect x="300" y="0" width="400" height="320" fill="url(#fr-sky)" filter="url(#felt-flat)"/>
+      <path d="M610 56 a22 22 0 1 0 22 26 a20 20 0 1 1 -22 -26z" fill="#fff6d8" filter="url(#felt)"/>
       <circle cx="380" cy="80" r="1.6" fill="#fff"/><circle cx="450" cy="56" r="1.2" fill="#fff"/><circle cx="540" cy="96" r="1.4" fill="#fff"/><circle cx="660" cy="130" r="1.2" fill="#fff"/>
-      <path d="M300 250 q80 -60 170 -20 q90 40 230 -30 V320 H300z" fill="#d5ebee"/>
+      <path d="M300 250 q80 -60 170 -20 q90 40 230 -30 V320 H300z" fill="#d5ebee" filter="url(#felt)"/>
       ${house(390, 238, 44, 50, 10, -6)}${house(560, 226, 52, 64, -12, 5)}${house(640, 208, 36, 40, 6, -9)}
-      <path d="M470 240 q-6 -40 4 -70 q10 -20 0 -40" stroke="#084250" stroke-width="6" fill="none" stroke-linecap="round"/>
-      <path d="M300 290 q120 -50 220 -10 q100 40 180 -10 V320 H300z" fill="#fceed0"/>
+      <path d="M470 240 q-6 -40 4 -70 q10 -20 0 -40" stroke="#084250" stroke-width="6" fill="none" stroke-linecap="round" filter="url(#felt)"/>
+      <path d="M300 290 q120 -50 220 -10 q100 40 180 -10 V320 H300z" fill="#fceed0" filter="url(#felt)"/>
       ${snow}</g>
     <path d="M318 320 V120 q-4 -96 186 -100 q176 8 178 104 V320" fill="none" stroke="#421b0e" stroke-width="20"/>
     <path d="M318 320 V120 q-4 -96 186 -100 q176 8 178 104 V320" fill="none" stroke="#ffc443" stroke-width="5"/>
     <path d="M500 22 V320 M318 170 H682" stroke="#421b0e" stroke-width="9"/>
     ${lamp(170)}${lamp(830)}
-    <path d="M-10 18 ${Array.from({ length: 11 }, (_, i) => `Q${i * 100 + 25} 64 ${i * 100 + 50} 30 T${i * 100 + 100} 18`).join(' ')}" stroke="#136613" stroke-width="12" fill="none" stroke-linecap="round"/>
-    <path d="M-10 18 ${Array.from({ length: 11 }, (_, i) => `Q${i * 100 + 25} 64 ${i * 100 + 50} 30 T${i * 100 + 100} 18`).join(' ')}" stroke="#29ad1d" stroke-width="5" fill="none" stroke-dasharray="3 7" stroke-linecap="round"/>
+    <g filter="url(#felt)"><path d="M-10 18 ${Array.from({ length: 11 }, (_, i) => `Q${i * 100 + 25} 64 ${i * 100 + 50} 30 T${i * 100 + 100} 18`).join(' ')}" stroke="#1f8a1c" stroke-width="15" fill="none" stroke-linecap="round"/></g>
+    <path d="M-10 18 ${Array.from({ length: 11 }, (_, i) => `Q${i * 100 + 25} 64 ${i * 100 + 50} 30 T${i * 100 + 100} 18`).join(' ')}" stroke="#a6e07a" stroke-width="1.4" fill="none" stroke-dasharray="4 4" opacity=".8"/>
     ${bulbs}</svg>`;
 }

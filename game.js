@@ -7,7 +7,7 @@ import {
   makeRng, makeOrder, newMug, newBowl, pour, addTopping, cookState,
   grade, reaction, SCHEDULE_START, serveBoost, LEAVE_PENALTY, coinsFor, drainPerSecond, starsFor,
 } from './logic.js';
-import { elf, reindeer, ICONS, TOYS } from './art.js';
+import { elf, reindeer, ICONS, TOYS, logo } from './art.js';
 import { cocoaScene, pastaScene, frontRoom, badge, mugArt, bowlArt, potArt, dialAngle } from './scene.js';
 import { Sound } from './sound.js';
 
@@ -451,6 +451,7 @@ for (let i = 0; i < SEATS; i++) {
 }
 $('backdrop').innerHTML = frontRoom();
 $('title-art').innerHTML = reindeer({ fur: '#c87f39', nose: '#301c0f' }, 'yay');
+{ const h = document.querySelector('#title h1.logo'); h.setAttribute('aria-label', "Comet's Cocoa"); h.innerHTML = logo(params.get('logo') === 'letters' ? 'letters' : 'banner'); } // (the felt title; ?logo=letters for the other one)
 if (save.day > 1) { $('continue').hidden = false; $('continue').textContent = `Continue: December ${save.day}`; }
 setupBelt(); buildScenes(); drawMug(); drawBowl(); drawPot(); drawHud();
 // Test shortcuts: ?day=5 jumps straight into that day.
