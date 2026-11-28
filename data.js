@@ -8,9 +8,9 @@ export const MUG_SIZES = [
   { id: 'big', name: 'Big mug' },
 ];
 export const FLAVORS = [
-  { id: 'classic', name: 'Classic', color: '#6b3a1f', from: 1 },
-  { id: 'peppermint', name: 'Peppermint', color: '#a8505a', from: 3 },
-  { id: 'white', name: 'White', color: '#f3e4c4', from: 5 },
+  { id: 'classic', name: 'Classic', color: '#823910', from: 1 },
+  { id: 'peppermint', name: 'Peppermint', color: '#c44353', from: 3 },
+  { id: 'white', name: 'White', color: '#fce7bb', from: 5 },
 ];
 // type 'bool' = on or off; 'count' = how many (each tap adds one).
 // from = the first day it can be ordered.
@@ -34,9 +34,9 @@ export const NOODLES = [
   { id: 'shells', name: 'Shells', from: 5 },
 ];
 export const SAUCES = [
-  { id: 'cranberry', name: 'Cranberry', color: '#b3203b', from: 2 },
-  { id: 'alfredo', name: 'Snowy Alfredo', color: '#f6efdc', from: 2 },
-  { id: 'pesto', name: 'Mint Pesto', color: '#5fb36b', from: 4 },
+  { id: 'cranberry', name: 'Cranberry', color: '#dc0426', from: 2 },
+  { id: 'alfredo', name: 'Snowy Alfredo', color: '#fbf1d7', from: 2 },
+  { id: 'pesto', name: 'Mint Pesto', color: '#6dcb58', from: 4 },
 ];
 export const PASTA_TOPPINGS = [
   { id: 'gumdrops', name: 'Gumdrops', type: 'count', max: 5, from: 2 },
@@ -51,26 +51,26 @@ export const COOK_PERFECT = [6, 9.5];
 
 // ---------- Customers ----------
 export const ELVES = [
-  { name: 'Tinsel', outfit: '#2f8f4e', hat: '#c8283c', skin: '#f6cfa8', hair: '#7a4a24' },
-  { name: 'Pip', outfit: '#c8283c', hat: '#2f8f4e', skin: '#e9b48c', hair: '#2b1d14' },
-  { name: 'Sprocket', outfit: '#3a6fb3', hat: '#f2c230', skin: '#f6cfa8', hair: '#d9a441' },
-  { name: 'Jingle', outfit: '#8a3fa8', hat: '#2f8f4e', skin: '#c98d62', hair: '#2b1d14' },
-  { name: 'Holly', outfit: '#2f8f4e', hat: '#f2f2f2', skin: '#f2c6a0', hair: '#b5452b' },
-  { name: 'Nutmeg', outfit: '#d9732b', hat: '#c8283c', skin: '#8d5a3b', hair: '#1c120c' },
-  { name: 'Bingle', outfit: '#c8283c', hat: '#3a6fb3', skin: '#f6cfa8', hair: '#e8d7a0' },
-  { name: 'Twinkle', outfit: '#1f8a8a', hat: '#c8283c', skin: '#e9b48c', hair: '#5a3418' },
+  { name: 'Tinsel', outfit: '#29ad1d', hat: '#f50928', skin: '#ffdbb8', hair: '#944c13' },
+  { name: 'Pip', outfit: '#f50928', hat: '#29ad1d', skin: '#fcbe90', hair: '#301c0f' },
+  { name: 'Sprocket', outfit: '#2372d9', hat: '#ffcd34', skin: '#ffdbb8', hair: '#f7b334' },
+  { name: 'Jingle', outfit: '#9d2bca', hat: '#29ad1d', skin: '#e2935b', hair: '#301c0f' },
+  { name: 'Holly', outfit: '#29ad1d', hat: '#f2f2f2', skin: '#ffd2ab', hair: '#dd3711' },
+  { name: 'Nutmeg', outfit: '#fb7619', hat: '#f50928', skin: '#a95b2b', hair: '#201108' },
+  { name: 'Bingle', outfit: '#f50928', hat: '#2372d9', skin: '#ffdbb8', hair: '#f8e5a7' },
+  { name: 'Twinkle', outfit: '#0aa9a9', hat: '#f50928', skin: '#fcbe90', hair: '#67320b' },
 ];
 // The eight reindeer from the 1823 poem, plus a few of their cousins.
 export const REINDEER = [
-  { name: 'Dasher', fur: '#8a5a33', nose: '#2b1d14' },
-  { name: 'Dancer', fur: '#a0703f', nose: '#2b1d14' },
-  { name: 'Prancer', fur: '#7a4a28', nose: '#2b1d14' },
-  { name: 'Vixen', fur: '#94603a', nose: '#3a2418' },
-  { name: 'Cupid', fur: '#b07d4c', nose: '#d0566e' },
-  { name: 'Donner', fur: '#6e4224', nose: '#2b1d14' },
-  { name: 'Blitzen', fur: '#9a6b42', nose: '#2b1d14' },
-  { name: 'Juniper', fur: '#c49766', nose: '#2b1d14' },
-  { name: 'Maple', fur: '#8f4f2a', nose: '#2b1d14' },
+  { name: 'Dasher', fur: '#a65d22', nose: '#301c0f' },
+  { name: 'Dancer', fur: '#c0772c', nose: '#301c0f' },
+  { name: 'Prancer', fur: '#944b18', nose: '#301c0f' },
+  { name: 'Vixen', fur: '#b26329', nose: '#422210' },
+  { name: 'Cupid', fur: '#cb8440', nose: '#eb4d67' },
+  { name: 'Donner', fur: '#854316', nose: '#301c0f' },
+  { name: 'Blitzen', fur: '#b87031', nose: '#301c0f' },
+  { name: 'Juniper', fur: '#dca160', nose: '#301c0f' },
+  { name: 'Maple', fur: '#ae4e17', nose: '#301c0f' },
 ];
 
 export const LAST_DAY = 24; // December 24th: get through it and Christmas is saved

@@ -6,9 +6,12 @@ Elves order hot cocoa (mug size, flavor, fill to the line, toppings); reindeer o
 **toy schedule** falls behind. Started 2026-11-16. It's in the order-up / time-management genre, but an
 original game: don't copy any existing game's look, characters, stations or names.
 Kid-friendly; must work on phones and computers. Look (2026-11-16 restyle, the user asked for an animated-
-holiday-movie storybook feel, less cheesy): night teal, cranberry, brass and cream; curly, slightly
-crooked shapes; warm lamp light; Gluten for display type, Fredoka for text. Inspired by that style only:
-no characters, places or designs from any film.
+holiday-movie storybook feel, less cheesy; 2026-11-28, brighter, more saturated and a bit edgier): jewel
+teal, crimson, chartreuse, gold and cream with near-black ink outlines and hard offset shadows; crooked,
+hand-cut shapes; Londrina Solid (uppercase) for display type, Fredoka for text. Characters are furry
+(tufted outlines, `furPath` in art.js, seeded by name), with big glossy eyes with coloured irises and heavy
+brows. Inspired by that film style only: no characters, places or designs from any film.
+`tools/recolor.mjs` was the one-off script that pushed every colour more saturated.
 
 ## Run
 
@@ -51,7 +54,7 @@ Static site, ES modules, no build step, no dependencies.
 - Dec 1 to Dec 24, one 2-minute shift a day. Dec 1 is cocoa only (the pasta station is hidden);
   reindeer and pasta arrive Dec 2. New items unlock on set days and are shown on the day's intro card.
 - Up to 3 customers at the counter, each with a pinned order slip (icons, red badge = how many) and a
-  patience bar. Patience is `dayRules().patience` (58 s on Dec 1 down to 30 s); faces turn impatient
+  patience bar. Counted toppings (marshmallows, gumdrops, peppermints) always show their number, 1 too. Patience is `dayRules().patience` (58 s on Dec 1 down to 30 s); faces turn impatient
   at `moodAt.waiting` and grumpy (scowl, shaking, steam, grumble sound) at `moodAt.grumpy` of patience
   left. Run out and they leave (schedule penalty).
 - **Cocoa:** tap a mug on the shelf (a non-empty mug must be served or tossed first), **hold** a lever

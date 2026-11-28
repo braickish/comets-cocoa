@@ -210,7 +210,8 @@ function drawCustomer(c) {
   box.insertAdjacentHTML('beforeend', c.kind === 'cocoa' ? elf(c.look, c.mood) : reindeer(c.look, c.mood));
   box.classList.toggle('grumpy', c.mood === 'grumpy' && !c.done);
 }
-function it(icon, n) { return `<div class="it">${icon}${n > 1 ? `<b>${n}</b>` : ''}</div>`; }
+// (a counted topping always shows how many, 1 too: the user, 2026-11-28: marshmallows with no number were confusing)
+function it(icon, n, counted = false) { return `<div class="it">${icon}${counted || n > 1 ? `<b>${n}</b>` : ''}</div>`; }
 function drawTicket(c, say, cls = '') {
   const t = c.el.querySelector('.ticket');
   t.className = `ticket ${cls}`;
@@ -219,10 +220,10 @@ function drawTicket(c, say, cls = '') {
   let html = `<div class="name">${c.look.name}</div><div class="items">`;
   if (o.kind === 'cocoa') {
     html += it(ICONS[o.size]) + it(ICONS.flavor(o.flavor));
-    for (const t2 of COCOA_TOPPINGS) if (o.toppings[t2.id]) html += it(ICONS[t2.id], o.toppings[t2.id] === true ? 1 : o.toppings[t2.id]);
+    for (const t2 of COCOA_TOPPINGS) if (o.toppings[t2.id]) html += it(ICONS[t2.id], o.toppings[t2.id] === true ? 1 : o.toppings[t2.id], t2.type === 'count');
   } else {
     html += it(ICONS[o.noodle]) + it(ICONS.sauce(o.sauce));
-    for (const t2 of PASTA_TOPPINGS) if (o.toppings[t2.id]) html += it(ICONS[t2.id], o.toppings[t2.id] === true ? 1 : o.toppings[t2.id]);
+    for (const t2 of PASTA_TOPPINGS) if (o.toppings[t2.id]) html += it(ICONS[t2.id], o.toppings[t2.id] === true ? 1 : o.toppings[t2.id], t2.type === 'count');
   }
   t.innerHTML = `${html}</div><div class="patience"><div></div></div>`;
   t.title = describe(o);
@@ -449,7 +450,7 @@ for (let i = 0; i < SEATS; i++) {
   $('seats').append(seat);
 }
 $('backdrop').innerHTML = frontRoom();
-$('title-art').innerHTML = reindeer({ fur: '#a8784a', nose: '#2b1d14' }, 'yay');
+$('title-art').innerHTML = reindeer({ fur: '#c87f39', nose: '#301c0f' }, 'yay');
 if (save.day > 1) { $('continue').hidden = false; $('continue').textContent = `Continue: December ${save.day}`; }
 setupBelt(); buildScenes(); drawMug(); drawBowl(); drawPot(); drawHud();
 // Test shortcuts: ?day=5 jumps straight into that day.
