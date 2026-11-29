@@ -62,8 +62,12 @@ MADE FOR FAMILIES
 | screenshots/iphone-6.9-5.png | Hard mode: remember the order! Read it fast. Then it's gone |
 | screenshots/iphone-6.9-6.png | Can you save Christmas Eve? 24 days, then a thank-you from Santa |
 
-Apple scales the 6.9" set down for smaller iPhones. iPad screenshots (13", 2064 x 2752) are only needed if the
-app is offered on iPad.
+Apple scales the 6.9" set down for smaller iPhones.
+
+## Screenshots (iPad 13", 2064 x 2752)
+
+`screenshots/ipad-13-1..6.png`: the same six scenes and captions, with the game in an iPad frame (held upright).
+Apple scales them down for smaller iPads.
 
 ## App icon
 
@@ -77,11 +81,9 @@ transparency (Apple rounds the corners). Other options tried are in `icon-option
 
 ## Still to do before submitting
 
-1. **Wrap the game as an iOS app.** It's a web game, so it needs a small native shell (for example Capacitor
-   or a WKWebView app) built in Xcode, with every file bundled inside so it works offline.
-   - Bundle the two fonts (Fredoka and Londrina Solid) instead of loading them from Google Fonts. The app
-     then makes no network requests, which keeps "Data Not Collected" accurate.
-   - Check the iPhone sound unlock, safe areas (notch and home bar) and portrait lock.
+1. **Build the iOS app in Xcode.** The Capacitor shell is set up in `app/` (fonts bundled, iPhone and iPad,
+   icon in place); `app/README.md` has the steps. It still needs Xcode on a Mac, a test run on a real iPhone
+   (sound, notch and home bar, progress saving) and an archive upload.
 2. **Apple Developer Program** membership ($99 a year) and an App Store Connect record. The name
    "Comet's Cocoa" must be free there; have a backup ready, such as "Comet's Cocoa: Christmas Cafe".
 3. **Support URL and privacy policy URL**, for example two small pages under braickish.com/comets-cocoa/.

@@ -33,9 +33,10 @@ ws.addEventListener('message', (ev) => {
 });
 const send = (method, params = {}) => new Promise((r) => { const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
 await send('Runtime.enable'); await send('Log.enable'); await send('Page.enable');
-const MOBILE = !!process.env.MOBILE; // emulate a phone held upright with touch
+const MOBILE = !!process.env.MOBILE || !!process.env.SIZE; // emulate a phone held upright with touch (SIZE=WxH: another touch screen, e.g. an iPad 1032x1376)
 if (MOBILE) {
-  await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+  const [w, h] = (process.env.SIZE || '390x844').split('x').map(Number);
+  await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 2, mobile: true });
   await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
   await send('Emulation.setEmitTouchEventsForMouse', { enabled: true, configuration: 'mobile' });
 } else {

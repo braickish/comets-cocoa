@@ -1,6 +1,7 @@
 <!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>loading</title>
 <!-- One App Store screenshot: a felt caption banner over the real game, running in a phone-sized frame and driven into
-     a scene by script. ?n=1..6 picks the scene. Rendered at 440 x 956 x3 = 1320 x 2868 (iPhone 6.9") by capture.mjs. -->
+     a scene by script. ?n=1..6 picks the scene. Rendered at 440 x 956 x3 = 1320 x 2868 (iPhone 6.9") by capture.mjs;
+     with &ipad=1, at 1032 x 1376 x2 = 2064 x 2752 (iPad 13"), the game in an iPad-shaped frame. -->
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Londrina+Solid:wght@900&display=swap" rel="stylesheet">
 <style>
   html, body { margin: 0; width: 440px; height: 956px; overflow: hidden; }
@@ -14,11 +15,18 @@
   .phone { position: absolute; left: 50%; top: 196px; width: 440px; height: 956px; margin-left: -220px; transform: scale(.76); transform-origin: 50% 0;
     border-radius: 58px; border: 14px solid #1c1416; overflow: hidden; box-shadow: 14px 14px 0 rgba(0,0,0,.28); background: #07394a; }
   iframe { width: 440px; height: 956px; border: 0; display: block; }
+  .ipad, .ipad body { width: 1032px; height: 1376px; }
+  .ipad .cap { left: 70px; right: 70px; top: 50px; padding: 26px 20px 22px; font-size: 54px; white-space: nowrap; }
+  .ipad .cap::after { inset: 10px 26px; }
+  .ipad .cap small { font-size: 26px; margin-top: 10px; }
+  .ipad .phone { top: 262px; width: 1032px; height: 1376px; margin-left: -516px; transform: scale(.765); border-radius: 46px; border-width: 22px; box-shadow: 18px 18px 0 rgba(0,0,0,.28); }
+  .ipad iframe { width: 1032px; height: 1376px; }
 </style>
 <div class="cap" id="cap"></div>
 <div class="phone"><iframe id="game"></iframe></div>
 <script type="module">
-const n = Number(new URLSearchParams(location.search).get('n')) || 1;
+const q = new URLSearchParams(location.search), n = Number(q.get('n')) || 1;
+if (q.get('ipad')) document.documentElement.classList.add('ipad');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const frame = document.getElementById('game');
 const load = (q) => new Promise((r) => { frame.onload = () => r(frame.contentWindow); frame.src = `../../index.html?${q}`; });

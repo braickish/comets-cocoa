@@ -1,0 +1,12 @@
+{
+  "appId": "com.braickish.cometscocoa",
+  "appName": "Comet's Cocoa",
+  "webDir": "www",
+  "backgroundColor": "#07394a",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false,
+    "allowsLinkPreview": false,
+    "backgroundColor": "#07394a"
+  }
+}

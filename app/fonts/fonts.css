@@ -1,0 +1,4 @@
+/* The game's two fonts, bundled for the app so it makes no network requests (both SIL Open Font License, see OFL-*.txt). */
+@font-face { font-family: 'Fredoka'; font-style: normal; font-weight: 300 700; font-display: swap; src: url(fredoka.woff2) format('woff2'); }
+@font-face { font-family: 'Londrina Solid'; font-style: normal; font-weight: 400; font-display: swap; src: url(londrina-400.woff2) format('woff2'); }
+@font-face { font-family: 'Londrina Solid'; font-style: normal; font-weight: 900; font-display: swap; src: url(londrina-900.woff2) format('woff2'); }

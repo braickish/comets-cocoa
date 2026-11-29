@@ -1,6 +1,6 @@
 // Render the App Store images with headless Chrome: the icon (1024 x 1024) and the iPhone 6.9" screenshots
 // (1320 x 2868: a 440 x 956 page at 3x). Needs the local server: python3 -m http.server 8770 (from the project root).
-// Usage: node tools/store/capture.mjs [icon|shots|all]
+// Usage: node tools/store/capture.mjs [icon|shots|ipad|all]   (ipad: the iPad 13" screenshots, 2064 x 2752)
 import { spawn } from 'node:child_process';
 import { mkdtempSync, writeFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -51,6 +51,15 @@ if (what === 'shots' || what === 'all') {
     for (let i = 0; i < 80 && (await B.evaluate('document.title')) !== 'ready'; i++) await sleep(250);
     await sleep(300);
     await B.shot(join(OUT, 'screenshots', `iphone-6.9-${n}.png`));
+  }
+}
+if (what === 'ipad' || what === 'all') { // iPad 13" (2064 x 2752)
+  await B.send('Emulation.setDeviceMetricsOverride', { width: 1032, height: 1376, deviceScaleFactor: 2, mobile: true });
+  for (let n = 1; n <= 6; n++) {
+    await B.send('Page.navigate', { url: `${BASE}/tools/store/frame.html?n=${n}&ipad=1` });
+    for (let i = 0; i < 80 && (await B.evaluate('document.title')) !== 'ready'; i++) await sleep(250);
+    await sleep(300);
+    await B.shot(join(OUT, 'screenshots', `ipad-13-${n}.png`));
   }
 }
 B.close();
