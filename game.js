@@ -313,7 +313,7 @@ function serve(seat) {
   Sound[r]();
   leave(seat, r === 'perfect' ? 1.3 : 2.2);
 }
-// Ticket wording: "Thanks! But forgot the sprinkles.", "Only half full! Forgot the sauce."
+// Ticket wording: "Thanks! But forgot the sprinkles.", "Who drank my cocoa?! Forgot the sprinkles."
 const endPunct = (n) => /[.!?]$/.test(n) ? n : n + '.';
 const lowerFirst = (n) => endPunct(/^I\b/.test(n) ? n : n[0].toLowerCase() + n.slice(1));
 function leave(seat, after) {

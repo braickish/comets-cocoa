@@ -118,7 +118,7 @@ export function grade(order, item) {
     if (item.spilled) miss(0.4, 'It spilled everywhere!');
     if (item.size !== order.size) miss(0.2, `I wanted a ${order.size} mug`);
     if (item.flavor !== order.flavor) miss(0.25, item.flavor === 'mixed' ? 'Two kinds of cocoa?' : `I asked for ${spoken(FLAVORS.find((x) => x.id === order.flavor))}`);
-    if (item.fill < FILL_OK) miss(item.fill < 0.4 ? 0.35 : 0.15, 'Only half full!');
+    if (item.fill < FILL_OK) miss(item.fill < 0.4 ? 0.35 : 0.15, item.fill < 0.4 ? 'Who drank my cocoa?!' : 'Why are you conserving cocoa?!');
     toppingNotes(COCOA_TOPPINGS, order, item, miss);
   } else {
     if (!item.noodle) miss(0.6, 'No noodles?!');
