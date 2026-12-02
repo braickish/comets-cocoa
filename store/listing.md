@@ -64,6 +64,12 @@ MADE FOR FAMILIES
 
 Apple scales the 6.9" set down for smaller iPhones.
 
+## Screenshots (iPhone 6.3", 1206 x 2622)
+
+`screenshots/iphone-6.3-1..6.png`: the same six, scaled from the 6.9" set (2026-12-01: App Store Connect rejected the
+6.9" size as the required iPhone set; newer guides say the 6.3" set became the required one in October 2026, 6.9" optional.
+Unconfirmed on Apple's own page). Same captions, same order.
+
 ## Screenshots (iPad 13", 2064 x 2752)
 
 `screenshots/ipad-13-1..6.png`: the same six scenes and captions, with the game in an iPad frame (held upright).
