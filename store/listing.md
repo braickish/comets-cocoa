@@ -86,6 +86,8 @@ transparency (Apple rounds the corners). Other options tried are in `icon-option
    (sound, notch and home bar, progress saving) and an archive upload.
 2. **Apple Developer Program** membership ($99 a year) and an App Store Connect record. The name
    "Comet's Cocoa" must be free there; have a backup ready, such as "Comet's Cocoa: Christmas Cafe".
-3. **Support URL and privacy policy URL**, for example two small pages under braickish.com/comets-cocoa/.
+3. **Support URL and privacy policy URL**: https://braickish.com/comets-cocoa/support.html and
+   https://braickish.com/comets-cocoa/privacy.html (support.html / privacy.html in the repo root; support email
+   hello@braickish.com).
 4. **Age rating questionnaire** in App Store Connect (should come out as 4+).
 5. **Review notes:** say that it's a seasonal game and that every day can be played at any time of year.
