@@ -75,6 +75,13 @@ Unconfirmed on Apple's own page). Same captions, same order.
 `screenshots/ipad-13-1..6.png`: the same six scenes and captions, with the game in an iPad frame (held upright).
 Apple scales them down for smaller iPads.
 
+## Product page header (3840 x 1646, 21:9)
+
+`header-3840.png`: the game's front room through the window (felt wall, garland, the snowy village), the felt title at
+the top, an elf and two reindeer at the counter with cocoa and candy pasta (the user's pick, 2026-12-01, of three in
+`tools/store/header.html` ?v=1..3). Optional in App Store Connect; the title and characters stay in the middle for its
+crops. Apple's template: developer.apple.com/app-store/asset-best-practices.
+
 ## App icon
 
 `icon-1024.png`: the felt title banner with Comet under it, on a snowy night sky. 1024 x 1024, square, no

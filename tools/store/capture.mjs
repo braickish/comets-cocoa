@@ -38,6 +38,14 @@ if (what === 'variant') {
   await sleep(2500);
   await B.shot(process.argv[4]);
 }
+// the product page header (3840 x 1646): node tools/store/capture.mjs header [v] [out.png]; v 1 (through the window, the user's
+// pick, 2026-12-01) to store/header-3840.png by default
+if (what === 'header') {
+  await B.send('Emulation.setDeviceMetricsOverride', { width: 1920, height: 823, deviceScaleFactor: 2, mobile: false });
+  await B.send('Page.navigate', { url: `${BASE}/tools/store/header.html?v=${process.argv[3] || 1}` });
+  await sleep(3000);
+  await B.shot(process.argv[4] || join(OUT, 'header-3840.png'));
+}
 if (what === 'icon' || what === 'all') {
   await B.send('Emulation.setDeviceMetricsOverride', { width: 1024, height: 1024, deviceScaleFactor: 1, mobile: false });
   await B.send('Page.navigate', { url: `${BASE}/tools/store/icon.html?style=banner&bg=night&deer=1` }); // (the user's pick, 2026-11-28: the felt title banner and Comet on a snowy night)

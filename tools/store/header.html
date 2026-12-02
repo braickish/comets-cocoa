@@ -1,0 +1,70 @@
+<!doctype html><meta charset="utf-8"><title>Header</title>
+<!-- The App Store product page header, 3840 x 1646 (21:9): a 1920 x 823 page at 2x, rendered by tools/store/capture.mjs header.
+     ?v=1 through the window (the front room), 2 a night banner (as the icon), 3 at the counter (the screenshots' teal felt).
+     The title and characters sit in the middle ~60%: the App Store crops the header differently per device and lays the app's
+     name and icon over part of it; the edges are plain sky or felt. -->
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Londrina+Solid:wght@400;900&display=swap" rel="stylesheet">
+<style>html,body{margin:0;width:1920px;height:823px;overflow:hidden;background:#07394a}svg{display:block}</style>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <pattern id="grain" width="36" height="36" patternUnits="userSpaceOnUse"><image href="../../felt.png" width="36" height="36"/></pattern>
+  <filter id="felt" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="1.2" flood-color="#000" flood-opacity=".28"/></filter>
+  <filter id="felt-flat"><feDropShadow dx="0" dy="1" stdDeviation=".6" flood-color="#000" flood-opacity=".2"/></filter>
+</defs></svg>
+<svg id="h" viewBox="0 0 1920 823" width="1920" height="823" xmlns="http://www.w3.org/2000/svg"></svg>
+<script type="module">
+import { reindeer, elf, mug, bowl, logo } from '../../art.js';
+import { frontRoom } from '../../scene.js';
+import { ELVES, REINDEER } from '../../data.js';
+const inner = (s) => s.replace(/^<svg([^>]*)>/, '').replace(/<\/svg>$/, '');
+const vb = (s) => /viewBox="([^"]+)"/.exec(s)[1];
+const place = (s, x, y, w, h, par = 'xMidYMid meet') => `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${vb(s)}" preserveAspectRatio="${par}" overflow="visible">${inner(s)}</svg>`;
+const comet = reindeer({ name: 'Comet', fur: '#c87f39', nose: '#301c0f' }, 'happy');
+const E = (i, mood = 'happy') => elf(ELVES[i], mood), R = (i, mood = 'happy') => reindeer(REINDEER[i], mood);
+const cocoa = (extra = {}) => mug({ kind: 'cocoa', size: 'big', flavor: 'classic', fill: 0.95, spilled: false, toppings: { cream: true, mallows: 2, cane: true, sprinkles: true, drizzle: false, cookie: false, ...extra } }, { showLine: false });
+const pasta = () => bowl({ kind: 'pasta', noodle: 'bowties', cook: 'perfect', sauce: 'cranberry', toppings: { gumdrops: 3, peppermints: 2, chips: false, carrot: false, crumbles: false } });
+const snow = (n, w, h, seed = 1) => Array.from({ length: n }, (_, i) => `<circle cx="${(i * 263 * seed + 41) % w}" cy="${(i * 151 + 17 * seed) % h}" r="${3 + (i % 3) * 2.5}" fill="#fff" opacity=".7"/>`).join('');
+// the counter: a red felt front with a cream top, under the characters
+const counter = (y, col = '#c41230') => `
+  <rect x="-10" y="${y}" width="1940" height="${823 - y + 10}" fill="${col}"/><rect x="-10" y="${y}" width="1940" height="${823 - y + 10}" fill="url(#grain)"/>
+  <rect x="-10" y="${y - 22}" width="1940" height="30" fill="#f6ecd0"/><rect x="-10" y="${y - 22}" width="1940" height="30" fill="url(#grain)" opacity=".5"/>
+  <rect x="-10" y="${y + 8}" width="1940" height="10" fill="#000" opacity=".18"/>
+  <line x1="0" y1="${y + 40}" x2="1920" y2="${y + 40}" stroke="#fff3e6" stroke-width="4" stroke-dasharray="22 14" opacity=".7"/>`;
+await document.fonts.load("900 64px 'Londrina Solid'"); await document.fonts.load("600 20px 'Fredoka'");
+const v = new URLSearchParams(location.search).get('v') || '1';
+let svg = '';
+if (v === '1') {
+  // through the window: the game's front room, wide; the title at the top; Comet with a mug between an elf and a reindeer
+  svg = `${place(frontRoom(), 0, 0, 1920, 823, 'xMidYMax slice')}
+    <rect width="1920" height="823" fill="#07394a" opacity=".12"/>
+    ${place(logo('banner'), 660, 22, 600, 260)}
+    ${place(E(1), 470, 330, 300, 400)}
+    ${place(R(1), 1150, 318, 300, 400)}
+    ${place(comet, 800, 290, 320, 427)}
+    ${counter(690)}
+    ${place(cocoa(), 600, 560, 170, 170)}
+    ${place(pasta(), 1170, 600, 170, 120)}
+    ${place(cocoa({ cookie: true, mallows: 0 }), 910, 556, 120, 150)}`;
+} else if (v === '2') {
+  // a night banner, as the icon: the felt title on a snowy night; Comet in the middle, two elves left, two reindeer right
+  svg = `<radialGradient id="glow" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#1b7a8f"/><stop offset="1" stop-color="#07394a"/></radialGradient>
+    <rect width="1920" height="823" fill="url(#glow)"/><rect width="1920" height="823" fill="url(#grain)"/>${snow(90, 1920, 823)}
+    <rect x="40" y="40" width="1840" height="743" rx="60" fill="none" stroke="#fff3e6" stroke-width="5" stroke-dasharray="26 16" opacity=".6"/>
+    ${place(logo('banner'), 610, 40, 700, 300)}
+    ${place(E(0), 380, 400, 260, 347)}${place(E(2), 560, 430, 240, 320)}
+    ${place(R(3), 1120, 410, 260, 347)}${place(R(0), 1290, 430, 250, 333)}
+    ${place(comet, 800, 340, 320, 427)}${place(cocoa(), 1010, 620, 150, 150)}`;
+} else {
+  // (no Cupid here: her pink nose reads as a red-nosed reindeer, and the game has no Rudolph)
+  // at the counter: the screenshots' teal felt stripes; customers lined up at the counter, each with their order; the title above
+  const stripes = Array.from({ length: 30 }, (_, i) => `<rect x="${i * 70}" y="0" width="35" height="823" fill="#000" opacity=".05"/>`).join('');
+  svg = `<rect width="1920" height="823" fill="#0b8790"/>${stripes}<rect width="1920" height="823" fill="url(#grain)"/>
+    ${place(logo('banner'), 660, 24, 600, 260)}
+    ${place(R(2), 420, 330, 260, 347)}${place(E(7), 660, 350, 250, 333)}
+    ${place(comet, 820, 300, 290, 387)}
+    ${place(E(5), 1110, 350, 250, 333)}${place(R(6), 1290, 330, 260, 347)}
+    ${counter(660)}
+    ${place(pasta(), 470, 590, 160, 110)}${place(cocoa(), 720, 590, 120, 120)}${place(cocoa({ drizzle: true, cane: false }), 1170, 590, 120, 120)}${place(pasta(), 1330, 590, 160, 110)}`;
+}
+document.getElementById('h').innerHTML = svg;
+document.title = 'ready';
+</script>
